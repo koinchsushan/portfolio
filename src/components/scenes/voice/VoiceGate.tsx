@@ -7,6 +7,7 @@ import { GATE_MS, gateBusy, gateReducer, initialGateState } from '@/lib/scenes/g
 import { useCapability } from '@/lib/useCapability'
 import { SceneButton } from '../SceneButton'
 import { SceneStage } from '../SceneStage'
+import { SceneStatus } from '../SceneStatus'
 import { useDemo } from '../useDemo'
 
 const VoiceScene = dynamic(() => import('./VoiceScene').then((m) => m.VoiceScene), { ssr: false })
@@ -33,13 +34,18 @@ export function VoiceGate() {
     setLatest('gate')
     dispatch({ type: 'send', message })
   }
-  const [stageRef, markUsed] = useDemo(tier, () => startSend(2))
+  const [stageRef, markUsed, touched] = useDemo(tier, () => startSend(2))
+  // The orb never quite holds still, so there is a button that stops it.
+  // Using any other control sets it moving again.
+  const [resting, setResting] = useState(false)
   const send = (message: number) => {
     markUsed()
+    setResting(false)
     startSend(message)
   }
   const talk = () => {
     markUsed()
+    setResting(false)
     if (talking) return
     setLatest('voice')
     if (tier === 'static') {
@@ -86,7 +92,7 @@ export function VoiceGate() {
           className="relative aspect-[3/4] w-full sm:aspect-[2/1] lg:-mt-8"
         >
           {(context) => (
-            <VoiceScene {...context} gate={gate} line={line} talking={talking} onTalk={talk} onSend={send} />
+            <VoiceScene {...context} paused={context.paused || resting} gate={gate} line={line} talking={talking} onTalk={talk} onSend={send} />
           )}
         </SceneStage>
       </div>
@@ -95,10 +101,13 @@ export function VoiceGate() {
         {gateMessages.map(({ text }, i) => (
           <SceneButton key={text} label={`Send "${text}"`} waiting={gateBusy(phase)} onClick={() => send(i)} />
         ))}
+        {tier !== 'static' && (
+          <SceneButton label={resting ? 'Play the motion' : 'Pause the motion'} onClick={() => setResting(!resting)} />
+        )}
       </div>
-      <p aria-live="polite" data-testid="voice-result" className="mt-4 min-h-[3.2em] max-w-[60ch] text-16 leading-relaxed">
+      <SceneStatus testId="voice-result" used={touched}>
         {status}
-      </p>
+      </SceneStatus>
     </div>
   )
 }

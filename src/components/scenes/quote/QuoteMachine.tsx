@@ -7,6 +7,7 @@ import { useCapability, type CapabilityTier } from '@/lib/useCapability'
 import { initialQuoteState, isBusy, PHASE_MS, quoteReducer } from '@/lib/scenes/quoteMachine'
 import { SceneButton } from '../SceneButton'
 import { SceneStage } from '../SceneStage'
+import { SceneStatus } from '../SceneStatus'
 import { useDemo } from '../useDemo'
 
 const QuoteScene = dynamic(() => import('./QuoteScene').then((m) => m.QuoteScene), { ssr: false })
@@ -27,7 +28,7 @@ export function QuoteMachine() {
   const [state, dispatch] = useReducer(quoteReducer, initialQuoteState)
   const { phase } = state
 
-  const [stageRef, markUsed] = useDemo(tier, () => dispatch({ type: 'feed', email: 0 }))
+  const [stageRef, markUsed, touched] = useDemo(tier, () => dispatch({ type: 'feed', email: 0 }))
   const feed = (email: number) => {
     markUsed()
     dispatch({ type: 'feed', email })
@@ -66,13 +67,13 @@ export function QuoteMachine() {
           <SceneButton key={item.subject} label={`Feed in "${item.subject}"`} waiting={busy} onClick={() => feed(i)} />
         ))}
       </div>
-      <p aria-live="polite" data-testid="quote-result" className="mt-4 min-h-[3.2em] max-w-[60ch] text-16 leading-relaxed">
+      <SceneStatus testId="quote-result" used={touched}>
         {phase === 'done' && email
           ? `Quote ready: part ${email.fields.part}, quantity ${email.fields.quantity}, needed by ${email.fields.needed}.`
           : busy
             ? 'Reading the email.'
             : `${HINT[tier]} The emails are made up.`}
-      </p>
+      </SceneStatus>
     </div>
   )
 }
