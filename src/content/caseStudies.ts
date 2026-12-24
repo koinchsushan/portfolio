@@ -58,7 +58,7 @@ export const caseStudies: CaseStudy[] = [
     dates: 'Jul 2024 - Mar 2025',
     stack: ['TypeScript', 'React', 'Single-SPA', 'Redux', 'PostgreSQL'],
     situation: [
-      'Viveka Health is a US healthcare benefits platform serving more than 450,000 users, covering eligibility, claims, payments, remittance and fraud.',
+      'Viveka Health is a US healthcare benefits platform serving more than 450,000 users, covering a mobile app, eligibility, claims and payments, remittance and fraud.',
       'Every squad shipped through one coordinated release train, and people refreshed the page by hand to see whether a file had finished processing.',
     ],
     constraint: 'One shared release train meant a change in any product area had to wait for all the others.',
