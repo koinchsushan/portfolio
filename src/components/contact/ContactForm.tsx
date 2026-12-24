@@ -42,7 +42,7 @@ function Field({
     <div className="group flex flex-col gap-2">
       <label
         htmlFor={id}
-        className="font-mono text-12 uppercase tracking-[0.14em] text-label transition-colors duration-[var(--dur-hover)] group-has-[:focus]:text-bone"
+        className="font-mono text-12 text-label transition-colors duration-[var(--dur-hover)] group-has-[:focus]:text-bone"
       >
         {label}
       </label>
@@ -65,7 +65,7 @@ function Field({
 function SuccessPanel({ name, onReset }: { name: string; onReset: () => void }) {
   return (
     <div className="disclose-item flex flex-col gap-4 border-l-2 border-signal py-1 pl-5">
-      <p className="font-mono text-12 uppercase tracking-[0.14em] text-signal">Message sent</p>
+      <p className="font-mono text-12 text-signal">Message sent</p>
       <p className="max-w-[42ch] text-16 leading-relaxed text-bone">
         Thanks{name ? `, ${name}` : ''}. I read every message myself and will reply from this address.
       </p>
@@ -233,7 +233,7 @@ export function ContactForm() {
         <SuccessPanel name={status.name} onReset={() => setStatus({ kind: 'idle' })} />
       ) : (
         <form noValidate onFocus={markStarted} onSubmit={handleSubmit} className="flex flex-col gap-6">
-          <p className="font-mono text-12 uppercase tracking-[0.14em] text-label">Send a message</p>
+          <p className="font-mono text-12 text-label">Send a message</p>
 
           <Field id={nameId} label="Name" error={fieldErrors.name}>
             <input

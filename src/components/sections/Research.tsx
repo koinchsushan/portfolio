@@ -59,12 +59,6 @@ export function Research() {
                     <dd className="text-bone">{flagship.licence}</dd>
                   </div>
                 )}
-                {typeof flagship.forks === 'number' && (
-                  <div className="flex gap-1.5 py-2 pl-6">
-                    <dt>Forks</dt>
-                    <dd className="text-bone">{flagship.forks}</dd>
-                  </div>
-                )}
               </dl>
               <p className="mt-6">
                 <ExternalLink href={`https://${flagship.repo}`} className="text-14 text-label">

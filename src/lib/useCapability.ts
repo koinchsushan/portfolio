@@ -49,21 +49,24 @@ function detectTier(): CapabilityTier {
 /**
  * The site's three-tier motion budget.
  *
- *   full   , curl-noise WebGL field behind the hero, up to 1.5x pixels
- *   lite   , the same field at 1x pixels (phones: the drawn lattice is
- *            dropped below md, so this layer is the hero's only object)
- *   static , the drawn SVG composition alone, no extra motion
+ *   full   , complete 3D scenes
+ *   lite   , the same scenes with fewer pieces and pixels, tap not throw
+ *   static , a still picture of each finished scene, and working buttons
  *
  * Always returns `static` during server render and on the very first client
  * paint (there is no window to inspect yet), then upgrades once in a
  * `useEffect` after mount. That ordering, not the detection logic itself, is
  * what keeps hydration from ever mismatching.
  */
-export function useCapability(): { tier: CapabilityTier } {
+export function useCapability(): { tier: CapabilityTier; ready: boolean } {
   const [tier, setTier] = useState<CapabilityTier>('static')
+  // False until detection has run, so a caller can tell "not known yet" from
+  // "known to be static" and avoid flashing a still picture on capable devices.
+  const [ready, setReady] = useState(false)
 
   useEffect(() => {
     setTier(detectTier())
+    setReady(true)
 
     const onResize = () => {
       // Hardware facts (reduced motion, WebGL, memory, cores) do not change
@@ -76,5 +79,5 @@ export function useCapability(): { tier: CapabilityTier } {
     return () => window.removeEventListener('resize', onResize)
   }, [])
 
-  return { tier }
+  return { tier, ready }
 }

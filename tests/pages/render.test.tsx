@@ -6,20 +6,18 @@ import Work from '@/app/work/[slug]/page'
 import { caseStudies } from '@/content'
 
 describe('site renders', () => {
-  it('home has one h1 and eight labelled sections', () => {
+  it('home has one h1 and seven labelled sections', () => {
     const { container } = render(<Home />)
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
-    expect(container.querySelectorAll('section[aria-labelledby]')).toHaveLength(8)
+    expect(container.querySelectorAll('section[aria-labelledby]')).toHaveLength(7)
   })
 
-  it('home shows the three verified metrics in the position block', () => {
+  it('states each project figure and sentence as page text, not only in 3D', () => {
     render(<Home />)
-    // Scoped: these figures legitimately recur in case-study prose elsewhere on
-    // the page. The assertion is that the position block states them, not that
-    // they appear exactly once , copy must not be shaped to satisfy a query.
-    const position = screen.getByRole('region', { name: /what the work adds up to/i })
-    for (const m of [/450,000\+/, /10,000\+/, /~30%/]) {
-      expect(within(position).getByText(m)).toBeInTheDocument()
+    const work = screen.getByRole('region', { name: /selected work/i })
+    for (const cs of caseStudies) {
+      expect(within(work).getByText(cs.room.sentence)).toBeInTheDocument()
+      expect(within(work).getAllByText(cs.room.figure.value).length).toBeGreaterThan(0)
     }
   })
 

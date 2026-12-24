@@ -61,7 +61,7 @@ export function CaseStudyPage({ caseStudy, previous, next }: CaseStudyPageProps)
         </section>
 
         <section aria-labelledby="constraint-heading" className="border-b border-grid py-16">
-          <div className="border-l-2 border-label bg-panel py-6 pl-6 pr-6 sm:pl-10 sm:pr-10">
+          <div className="rounded-[1.75rem] bg-panel py-6 pl-6 pr-6 sm:pl-10 sm:pr-10">
             <h2 id="constraint-heading" className="font-mono text-14 text-label">
               Constraint
             </h2>
@@ -112,6 +112,17 @@ export function CaseStudyPage({ caseStudy, previous, next }: CaseStudyPageProps)
               </div>
             ))}
           </dl>
+        </section>
+
+        <section aria-labelledby="also-heading" className="border-b border-grid py-16">
+          <h2 id="also-heading" className="font-subhead text-22 tracking-[-0.01em] text-bone">
+            Also shipped
+          </h2>
+          <ul className="mt-6 flex max-w-[68ch] list-disc flex-col gap-3 pl-5 text-16 leading-relaxed text-label">
+            {caseStudy.also.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </section>
 
         {caseStudy.links.length > 0 && (
