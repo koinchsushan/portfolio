@@ -1,4 +1,8 @@
 import { describe, it, expect } from 'vitest'
+import { icons } from '@/components/scenes/skills/icons'
+import { journey } from '@/content/journey'
+import { skillBlocks } from '@/content/skillBlocks'
+import { GROUP_COLOURS } from '@/lib/scenes/skillColours'
 import { identity, caseStudies, research, roles, education, skillGroups, getCaseStudy } from '@/content'
 
 describe('identity', () => {
@@ -106,5 +110,30 @@ describe('skills', () => {
   it('keeps the seven CV groupings', () => {
     expect(skillGroups).toHaveLength(7)
     expect(skillGroups[0].label).toBe('Languages')
+  })
+})
+
+describe('skills pile', () => {
+  it('only uses skills the CV lists, with an icon for each', () => {
+    const listed = skillGroups.flatMap((g) => g.skills)
+    for (const { skill, icon } of skillBlocks) {
+      expect(listed).toContain(skill)
+      expect(icons[icon]?.path).toBeTruthy()
+    }
+  })
+  it('has a colour for every group', () => {
+    expect(GROUP_COLOURS).toHaveLength(skillGroups.length)
+  })
+})
+
+describe('journey', () => {
+  it('uses the same dates as the roles and education it summarises', () => {
+    const known = [...roles, ...education].map((entry) => entry.dates).sort()
+    expect(journey.map((stop) => stop.dates).sort()).toEqual(known)
+  })
+  it('is in the order things began', () => {
+    const years = journey.map((stop) => Number(stop.year))
+    expect(years).toEqual([...years].sort())
+    for (const stop of journey) expect(stop.dates.split(' - ')[0]).toContain(stop.year)
   })
 })

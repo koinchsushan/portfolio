@@ -121,7 +121,7 @@ test.describe('layout holds at every width', () => {
       // Rooms clip their contents, so a title that is too long would be cut
       // off rather than widen the page. Measure the words themselves.
       const cut = await page.evaluate(() =>
-        [...document.querySelectorAll('.hero-line, .room-title')]
+        [...document.querySelectorAll('.hero-line, .room-title, .email-link')]
           .filter((node) => {
             const range = document.createRange()
             range.selectNodeContents(node)

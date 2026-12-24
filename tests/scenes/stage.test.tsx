@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { SceneStage, type SceneContext } from '@/components/scenes/SceneStage'
 import { CardTable } from '@/components/scenes/puzzle/CardTable'
+import { SkillsPile } from '@/components/scenes/skills/SkillsPile'
+import { Timeline } from '@/components/sections/Timeline'
 import { TrainYard } from '@/components/scenes/train/TrainYard'
 import { VoiceGate } from '@/components/scenes/voice/VoiceGate'
 import { QuoteMachine } from '@/components/scenes/quote/QuoteMachine'
@@ -109,6 +111,23 @@ describe('room controls with motion off', () => {
     press('Hold Claims')
     expect(screen.getByTestId('train-result')).toHaveTextContent('Claims on hold. The other 4 keep running.')
     expect(screen.getByRole('button', { name: 'Release Claims' })).toBeInTheDocument()
+  })
+
+  it('says where a skill was used when it is chosen from the list', () => {
+    render(<SkillsPile />)
+    press('LangGraph')
+    expect(screen.getByTestId('skill-result')).toHaveTextContent('LangGraph. Voice and text onboarding at Foundermatcha.')
+    expect(screen.getByRole('button', { name: 'LangGraph' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('opens one timeline strip at a time, starting with now', () => {
+    render(<Timeline />)
+    const opened = () => screen.getAllByRole('button').filter((b) => b.getAttribute('aria-expanded') === 'true')
+    expect(opened()).toHaveLength(1)
+    expect(opened()[0]).toHaveTextContent('Foundermatcha')
+    press(/Javra/)
+    expect(opened()).toHaveLength(1)
+    expect(opened()[0]).toHaveTextContent('Joined as an intern')
   })
 
   it('plays the whole puzzle from plain buttons, then shows the placements', () => {

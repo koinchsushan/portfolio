@@ -12,6 +12,8 @@
   --rail-yellow: #ffc62b;
   --airmail-blue: #2450e6;
   --table-green: #0f6b4b;
+  /* A seventh block colour for the skills pile: ink let down with studio. */
+  --slate: #565e6e;
 
   /* Roles. Sections use these; a `.room-*` class repoints them, so anything
      placed inside a room picks up readable colours without knowing where it is. */

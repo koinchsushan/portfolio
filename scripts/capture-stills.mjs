@@ -64,13 +64,23 @@ async function room(slug, name, button, done, settle = 2500) {
   await shoot(page, name, canvas, [0, 0, 1, 1])
 }
 
+/** The pile, once every block has landed and stopped. */
+async function skills() {
+  const page = await open()
+  await page.evaluate(() => document.getElementById('skills').scrollIntoView({ behavior: 'instant' }))
+  const canvas = page.locator('#skills canvas')
+  await canvas.waitFor()
+  await page.waitForTimeout(9000)
+  await shoot(page, 'skills', canvas, [0, 0, 1, 1])
+}
+
 // Two at a time: each page renders 3D in software, and more would fight.
 await Promise.all([hero(), room('foundermatcha', 'voice', /Send "Loved your pitch/, 'Delivered:')])
 await Promise.all([
   room('viveka-health', 'train', 'Pull the lever', 'on their own tracks', 5200),
   room('proponent', 'quote', /Feed in "RE: RE/, 'Quote ready: part ZX-4410'),
 ])
-await room('research', 'puzzle', 'Show me an answer', 'Solved.')
+await Promise.all([room('research', 'puzzle', 'Show me an answer', 'Solved.'), skills()])
 
 await browser.close()
 rmSync(work, { recursive: true })

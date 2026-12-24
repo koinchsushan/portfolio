@@ -1,40 +1,22 @@
 /**
- * Face assignments for the interactive stack object (Task G). Separate from
- * the `content` barrel on purpose: this file is imported only from inside
- * the lazily-loaded 3D component (`components/three/StackObject.tsx`) and
- * the static-tier SVG, never from `@/content`, so nothing here can leak into
- * the eagerly-rendered page bundle.
+ * The blocks in the skills pile. Kept out of the `@/content` barrel so the
+ * list and its icons load only with the skills section.
  *
- * Every `context` line is a paraphrase of prose or a `stack`/`context` field
- * that already exists in `src/content/caseStudies.ts` or `src/content/roles.ts`
- * , see task-G-report.md for the exact source sentence behind each one. No
- * fact here goes beyond what those files state, and entries with no genuine
- * supporting sentence carry no `context` at all: the face then shows the bare
- * name, per the brief ("do not invent usage").
- *
- * `icon` is a named export key from the `simple-icons` package (e.g.
- * `'siReact'`), resolved to real brand path data only inside the 3D
- * component. Entries with no Simple Icons entry (`icon` omitted) render as a
- * text wordmark instead, never a hand-drawn approximation of a mark that
- * does not exist.
- *
- * `skill` must match an entry string in `src/content/skills.ts` verbatim ,
- * a test asserts every face name resolves there, so this list can never
- * drift into inventing a technology the CV does not list.
+ * `skill` must match an entry in `skills.ts` exactly, and a test enforces it,
+ * so the pile can never claim a technology the CV does not list. `context`
+ * restates something already in the case studies, roles or research; where
+ * there is nothing to restate, a block carries its name alone.
  */
-export interface StackFace {
-  /** Verbatim entry from `skillGroups` in `src/content/skills.ts`. */
+export interface SkillBlock {
   skill: string
-  /** Display name on the face when it differs from `skill` (e.g. the
-   * underlying product behind a compound skill entry like "Figma-to-code"). */
+  /** Shorter name for the block's face, when the CV entry is a compound. */
   label?: string
-  /** `simple-icons` named export, e.g. `'siReact'`. Omit for a wordmark face. */
-  icon?: string
-  /** One line of real context, or omitted where none is supported. */
+  /** Named export from the `simple-icons` package. */
+  icon: string
   context?: string
 }
 
-export const stackFaces: StackFace[] = [
+export const skillBlocks: SkillBlock[] = [
   { skill: 'TypeScript', icon: 'siTypescript', context: 'Primary language at Foundermatcha, Viveka Health and Proponent.' },
   { skill: 'JavaScript (ES6+)', icon: 'siJavascript' },
   { skill: 'Python', icon: 'siPython', context: 'Backend at Foundermatcha, and the card puzzle research app.' },
