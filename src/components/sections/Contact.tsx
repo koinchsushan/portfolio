@@ -29,6 +29,9 @@ export function Contact() {
 
         <div className="mt-14 grid grid-cols-1 gap-x-14 gap-y-12 lg:grid-cols-12">
           <div className="on-paper rounded-[2rem] p-6 sm:p-10 lg:col-span-7">
+            <noscript>
+              <p>The form needs JavaScript. Email me at {identity.email} instead.</p>
+            </noscript>
             <ContactForm />
           </div>
           <div className="flex flex-col gap-8 text-18 lg:col-span-5">

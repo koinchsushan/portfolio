@@ -40,6 +40,8 @@ const INK_ON: Record<RoomTone | 'studio', string> = {
 async function loadAnybody(width: number): Promise<ArrayBuffer | null> {
   try {
     const css = await fetch(`https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@${width},800`, {
+      // A font server that hangs must not hang the build.
+      signal: AbortSignal.timeout(8000),
       headers: {
         'User-Agent':
           'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/536.5 (KHTML, like Gecko) Chrome/19.0.1084.9 Safari/536.5',
@@ -48,7 +50,7 @@ async function loadAnybody(width: number): Promise<ArrayBuffer | null> {
     // Several alphabets come back; the last block is basic Latin.
     const url = [...css.matchAll(/url\(([^)]+)\)/g)].at(-1)?.[1]
     if (!url) return null
-    const font = await fetch(url)
+    const font = await fetch(url, { signal: AbortSignal.timeout(8000) })
     return font.ok ? await font.arrayBuffer() : null
   } catch {
     return null

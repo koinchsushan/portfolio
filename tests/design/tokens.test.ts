@@ -41,6 +41,6 @@ describe('design tokens', () => {
     }
   })
   it('defines the full fluid type scale', () => {
-    for (const s of [12,14,16,18,22,28,40,64,104,160]) expect(css).toContain(`--fs-${s}:`)
+    for (const s of [12,14,16,18,22,28,40,64]) expect(css).toContain(`--fs-${s}:`)
   })
 })

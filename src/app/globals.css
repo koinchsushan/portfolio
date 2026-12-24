@@ -25,8 +25,6 @@
   --text-28: var(--fs-28);
   --text-40: var(--fs-40);
   --text-64: var(--fs-64);
-  --text-104: var(--fs-104);
-  --text-160: var(--fs-160);
 
   --radius-sharp: var(--radius);
 }
@@ -130,30 +128,7 @@ body {
   color: var(--ink);
 }
 
-/* ---------------------------------------------------------------------------
-   Micro-interaction vocabulary. Three verbs, one easing (tokens.css), and
-   nothing that moves without saying something:
-
-     draw        a 1px datum extends under whatever can be acted on, and
-                 stays drawn under the section the reader is currently in.
-     resolve     a scale or a figure wipes in, left to right, the direction
-                 every axis on this site already runs.
-     acknowledge a 1px press, because on a phone there is no hover and this
-                 is the only feedback channel a tap has.
-
-   Every one of them degrades to its finished state, never to "animation
-   off": the datum is still drawn on the current item under reduced motion,
-   the wipe is simply already complete.
---------------------------------------------------------------------------- */
-
-/* DRAW. A hairline in the one accent, extending from the left under the
-   text, retracting to the right when the pointer leaves, so the line reads
-   as travelling with the reader rather than blinking on and off. It is an
-   addition, never the only affordance: colour, and on the nav aria-current
-   too, still carry the same state on their own. Put it on the element that
-   holds the words: `ActionLink` wraps its label in a span for exactly this
-   reason, so the datum sits under the label and not under the arrow that
-   travels beside it. */
+/* A line that draws itself under a plain text link when it is reached for. */
 .link-datum {
   position: relative;
 }
@@ -241,15 +216,15 @@ a[aria-current='true'] > .link-datum::after {
   border-radius: var(--radius);
 }
 
-/* No CSS `scroll-behavior: smooth`, deliberately. Smooth motion belongs to
-   Lenis alone, and in-page jumps to InPageNavigation, which routes through
-   Lenis. A CSS smooth scroll is a second, uncontrolled scroller: on a fresh
-   load of /#contact the browser ran its hash jump as a native smooth scroll
-   before Lenis had loaded, that scroll passed through Work, the first case
-   study's pin mounted mid-flight, and ScrollTrigger's setup cancelled the jump
-   at y~3,200, nowhere near Contact. Without the rule, the browser's load-time
-   jump is instant and never crosses Work at all. Next 16 no longer overrides
-   this during navigation either, so it cannot sneak back in there. */
+/* Places a jump lands on take focus so Tab continues from there. They are not
+   controls, so they do not draw a ring around half the page. */
+main:focus,
+section:focus {
+  outline: none;
+}
+
+/* No CSS `scroll-behavior: smooth`, deliberately. Lenis does the smooth
+   scrolling, and a second scroller fights it: jumps stop short. */
 
 /* ROUTE CHANGES. The old page lifts away to show the colour of the room being
    entered, and the new page rises over it. */
