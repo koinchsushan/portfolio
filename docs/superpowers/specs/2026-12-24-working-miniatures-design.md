@@ -1,7 +1,7 @@
 # Working miniatures: portfolio redesign
 
 **Date:** 2026-12-24
-**Status:** Draft, awaiting Sushan's approval
+**Status:** Approved by Sushan, 2026-12-24. Stages 1 and 2 built.
 **Replaces:** the visual system and page structure in `2026-09-07-portfolio-design.md`. That document's confidentiality rules still apply in full.
 
 ## 1. Intent

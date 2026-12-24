@@ -54,9 +54,13 @@ export function SceneStage({
   useEffect(() => {
     const node = ref.current
     if (!node || typeof IntersectionObserver === 'undefined') return
-    const preload = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), {
-      rootMargin: MOUNT_MARGIN,
-    })
+    // Phones allow few live graphics contexts, so there a scene is taken down
+    // once it is well out of view and rebuilt on return. Its state lives in
+    // the component around it, so nothing the visitor did is lost.
+    const preload = new IntersectionObserver(
+      ([entry]) => setNear((was) => entry.isIntersecting || (was && tier !== 'lite')),
+      { rootMargin: MOUNT_MARGIN },
+    )
     const visibility = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting))
     preload.observe(node)
     visibility.observe(node)
@@ -67,7 +71,7 @@ export function SceneStage({
       visibility.disconnect()
       document.removeEventListener('visibilitychange', onVisibility)
     }
-  }, [])
+  }, [tier])
 
   const still = failed || (ready && tier === 'static')
   const onFail = () => setFailed(true)

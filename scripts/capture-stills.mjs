@@ -12,9 +12,13 @@ import { chromium } from '@playwright/test'
 const base = process.argv[2] ?? 'http://localhost:3000'
 const work = mkdtempSync(path.join(tmpdir(), 'stills-'))
 const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL, args: ['--enable-unsafe-swiftshader'] })
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 })
+async function open() {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 })
+  await page.goto(base)
+  return page
+}
 
-async function shoot(name, canvas, crop) {
+async function shoot(page, name, canvas, crop) {
   const box = await canvas.boundingBox()
   // Everything but the canvas goes clear, so the still sits on any colour.
   const style = await page.addStyleTag({
@@ -37,17 +41,36 @@ async function shoot(name, canvas, crop) {
   execFileSync('cwebp', ['-quiet', '-q', '84', '-resize', '1440', '0', file, '-o', `public/scenes/${name}.webp`])
 }
 
-await page.goto(base)
-const hero = page.locator('#hero canvas')
-await hero.waitFor()
-await page.waitForTimeout(5000)
-await shoot('hero', hero, [0.5, 0.1, 0.5, 0.86])
+async function hero() {
+  const page = await open()
+  const canvas = page.locator('#hero canvas')
+  await canvas.waitFor()
+  await page.waitForTimeout(5000)
+  await shoot(page, 'hero', canvas, [0.5, 0.1, 0.5, 0.86])
+}
 
-await page.locator('[data-testid="quote-result"]').scrollIntoViewIfNeeded()
-await page.locator('article:has(#room-proponent) canvas').waitFor()
-await page.getByText('Quote ready: part ZX-4410').waitFor({ timeout: 30000 })
-await page.waitForTimeout(2500)
-await shoot('quote', page.locator('article:has(#room-proponent) canvas'), [0, 0, 1, 1])
+/** Puts one room into the state that best explains it, then photographs it. */
+async function room(slug, name, button, done, settle = 2500) {
+  const page = await open()
+  await page.evaluate(
+    (id) => document.getElementById(id).closest('article').scrollIntoView({ behavior: 'instant' }),
+    `room-${slug}`,
+  )
+  const canvas = page.locator(`article:has(#room-${slug}) canvas`)
+  await canvas.waitFor()
+  await page.getByRole('button', { name: button }).click()
+  await page.getByText(done).waitFor()
+  await page.waitForTimeout(settle)
+  await shoot(page, name, canvas, [0, 0, 1, 1])
+}
+
+// Two at a time: each page renders 3D in software, and more would fight.
+await Promise.all([hero(), room('foundermatcha', 'voice', /Send "Loved your pitch/, 'Delivered:')])
+await Promise.all([
+  room('viveka-health', 'train', 'Pull the lever', 'on their own tracks', 5200),
+  room('proponent', 'quote', /Feed in "RE: RE/, 'Quote ready: part ZX-4410'),
+])
+await room('research', 'puzzle', 'Show me an answer', 'Solved.')
 
 await browser.close()
 rmSync(work, { recursive: true })

@@ -1,11 +1,13 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { useCallback, useEffect, useReducer, useRef } from 'react'
+import { useEffect, useReducer } from 'react'
 import { sampleEmails } from '@/content/sampleEmails'
 import { useCapability, type CapabilityTier } from '@/lib/useCapability'
 import { initialQuoteState, isBusy, PHASE_MS, quoteReducer } from '@/lib/scenes/quoteMachine'
+import { SceneButton } from '../SceneButton'
 import { SceneStage } from '../SceneStage'
+import { useDemo } from '../useDemo'
 
 const QuoteScene = dynamic(() => import('./QuoteScene').then((m) => m.QuoteScene), { ssr: false })
 
@@ -16,9 +18,6 @@ const HINT: Record<CapabilityTier, string> = {
   static: 'Press a button to turn an email into a quote.',
 }
 
-/** How long the scene waits, in view and untouched, before showing itself. */
-const DEMO_DELAY_MS = 1400
-
 /**
  * The Proponent scene and its ordinary controls. The buttons and the result
  * line work on their own; the 3D machine is the same state, acted out.
@@ -26,14 +25,13 @@ const DEMO_DELAY_MS = 1400
 export function QuoteMachine() {
   const { tier } = useCapability()
   const [state, dispatch] = useReducer(quoteReducer, initialQuoteState)
-  const touched = useRef(false)
-  const wrapper = useRef<HTMLDivElement>(null)
   const { phase } = state
 
-  const feed = useCallback((email: number) => {
-    touched.current = true
+  const [stageRef, markUsed] = useDemo(tier, () => dispatch({ type: 'feed', email: 0 }))
+  const feed = (email: number) => {
+    markUsed()
     dispatch({ type: 'feed', email })
-  }, [])
+  }
 
   // Timers, not frames, move the phases on, so a visitor who scrolls away
   // mid-quote comes back to a finished one.
@@ -47,25 +45,6 @@ export function QuoteMachine() {
     return () => window.clearTimeout(timer)
   }, [phase, tier])
 
-  useEffect(() => {
-    const node = wrapper.current
-    if (!node || tier === 'static' || typeof IntersectionObserver === 'undefined') return
-    let timer = 0
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        window.clearTimeout(timer)
-        if (!entry.isIntersecting || touched.current) return
-        timer = window.setTimeout(() => !touched.current && feed(0), DEMO_DELAY_MS)
-      },
-      { threshold: 0.6 },
-    )
-    observer.observe(node)
-    return () => {
-      window.clearTimeout(timer)
-      observer.disconnect()
-    }
-  }, [tier, feed])
-
   const busy = isBusy(phase)
   const email = state.email === null ? null : sampleEmails[state.email]
 
@@ -73,7 +52,7 @@ export function QuoteMachine() {
     <div>
       {/* The scene has headroom above its props, so on wide screens it can
           rise beside the end of the room title. */}
-      <div ref={wrapper} className="lg:-mt-16">
+      <div ref={stageRef} className="lg:-mt-16">
         <SceneStage
           poster={{ src: '/scenes/quote.webp', width: 1600, height: 900 }}
           className="relative aspect-[4/5] w-full sm:aspect-[16/9]"
@@ -84,17 +63,7 @@ export function QuoteMachine() {
 
       <div role="group" aria-label="Turn an email into a quote" className="mt-2 flex flex-wrap gap-3">
         {sampleEmails.map((item, i) => (
-          <button
-            key={item.subject}
-            type="button"
-            // Not `disabled`: that would drop keyboard focus mid-quote.
-            aria-disabled={busy}
-            onClick={() => feed(i)}
-            className="stretch-link stretch-button is-quiet press inline-grid cursor-pointer text-16"
-            data-label={`Feed in "${item.subject}"`}
-          >
-            <span>{`Feed in "${item.subject}"`}</span>
-          </button>
+          <SceneButton key={item.subject} label={`Feed in "${item.subject}"`} waiting={busy} onClick={() => feed(i)} />
         ))}
       </div>
       <p aria-live="polite" data-testid="quote-result" className="mt-4 min-h-[3.2em] max-w-[60ch] text-16 leading-relaxed">

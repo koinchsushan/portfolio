@@ -39,7 +39,7 @@ export function merge(parts: BufferGeometry[]): BufferGeometry {
   return merged
 }
 
-function heartShape(s: number) {
+export function heartShape(s: number) {
   return new Shape()
     .moveTo(0, -s)
     .bezierCurveTo(-s * 0.5, -s * 0.45, -s * 1.05, -s * 0.05, -s * 0.95, s * 0.45)
@@ -54,7 +54,7 @@ function spadeParts(s: number, color: string, z: number) {
   return [part(leaf, color, 0, s * 0.1, z), part(slab(stem, 0.02, 0.01), color, 0, 0, z)]
 }
 
-function bubbleShape(w: number, h: number, r: number) {
+export function bubbleShape(w: number, h: number, r: number) {
   const [l, t] = [-w / 2, h / 2]
   return new Shape()
     .moveTo(l + r, t)
