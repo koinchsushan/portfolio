@@ -1,0 +1,83 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { SceneStage, type SceneContext } from '@/components/scenes/SceneStage'
+import { QuoteMachine } from '@/components/scenes/quote/QuoteMachine'
+
+const poster = { src: '/scenes/quote.webp', width: 16, height: 9 }
+
+function device({ reducedMotion }: { reducedMotion: boolean }) {
+  window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+    matches: query.includes('reduced-motion') ? reducedMotion : false,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }))
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({} as never)
+  Object.defineProperty(navigator, 'hardwareConcurrency', { value: 8, configurable: true })
+  vi.stubGlobal(
+    'IntersectionObserver',
+    class {
+      constructor(private report: (entries: { isIntersecting: boolean }[]) => void) {}
+      observe() {
+        this.report([{ isIntersecting: true }])
+      }
+      disconnect() {}
+    },
+  )
+}
+
+beforeEach(() => vi.spyOn(console, 'error').mockImplementation(() => {}))
+afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
+
+const still = () => document.querySelector('.scene-poster')?.getAttribute('data-show')
+
+describe('SceneStage', () => {
+  it('shows the still picture and never builds the scene under reduced motion', () => {
+    device({ reducedMotion: true })
+    const scene = vi.fn(() => null)
+    render(<SceneStage poster={poster}>{scene}</SceneStage>)
+    expect(scene).not.toHaveBeenCalled()
+    expect(still()).toBe('true')
+  })
+
+  it('swaps to the still picture if the graphics context is lost', () => {
+    device({ reducedMotion: false })
+    let context: SceneContext | undefined
+    render(
+      <SceneStage poster={poster}>
+        {(c) => {
+          context = c
+          return <i data-testid="scene" />
+        }}
+      </SceneStage>,
+    )
+    expect(screen.getByTestId('scene')).toBeInTheDocument()
+    expect(still()).toBe('false')
+    act(() => context?.onFail())
+    expect(screen.queryByTestId('scene')).not.toBeInTheDocument()
+    expect(still()).toBe('true')
+  })
+
+  it('swaps to the still picture if the scene throws', () => {
+    device({ reducedMotion: false })
+    const Broken = () => {
+      throw new Error('no GPU')
+    }
+    render(<SceneStage poster={poster}>{() => <Broken />}</SceneStage>)
+    expect(still()).toBe('true')
+  })
+})
+
+describe('quote machine controls', () => {
+  it('answers a button press in text at once when motion is off', () => {
+    device({ reducedMotion: true })
+    render(<QuoteMachine />)
+    fireEvent.click(screen.getByRole('button', { name: /plane stuck/i }))
+    expect(screen.getByTestId('quote-result')).toHaveTextContent(
+      'Quote ready: part TT-918, quantity 2, needed by tomorrow.',
+    )
+  })
+})

@@ -18,6 +18,6 @@ export const education: Education[] = [
     location: 'Nepal',
     award: 'BSc Computer Science and Information Technology',
     dates: '2018 - 2023',
-    project: 'Final year project: a React application consuming a Naive Bayes prediction model over a REST API.',
+    project: 'Final year project: a full-stack web app serving Naive Bayes predictions through a REST API to a React frontend.',
   },
 ]

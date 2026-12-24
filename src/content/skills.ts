@@ -5,60 +5,30 @@ import type { SkillGroup } from './types'
 export const skillGroups: SkillGroup[] = [
   {
     label: 'Languages',
-    skills: ['TypeScript', 'JavaScript (ES6+)', 'Python', 'SQL', 'HTML5', 'CSS3'],
+    skills: ['TypeScript', 'JavaScript (ES6+)', 'Python', 'SQL', 'Dart', 'HTML5', 'CSS3'],
   },
   {
-    label: 'Frontend',
-    skills: [
-      'React', 'Next.js', 'Redux', 'Redux-Saga', 'React Query',
-      'Context API', 'Angular', 'Chart.js', 'Flutter',
-    ],
-  },
-  {
-    label: 'Design Systems & UI',
-    skills: [
-      'Design tokens', 'Component libraries', 'Material UI', 'Ant Design',
-      'Tailwind CSS', 'Styled-components', 'SASS', 'Figma-to-code', 'Responsive design',
-    ],
-  },
-  {
-    label: 'Accessibility & Performance',
-    skills: [
-      'WCAG 2.1 AA', 'Semantic HTML', 'ARIA', 'Core Web Vitals',
-      'Code splitting', 'Lazy loading', 'Tree shaking',
-    ],
-  },
-  {
-    label: 'Architecture',
-    skills: [
-      'Micro-frontends', 'Single-SPA', 'Clean Architecture', 'MVVM',
-      'Component-driven design', 'SSR/SSG', 'Legacy-system integration', 'Agile/Scrum',
-    ],
+    label: 'Frontend & Mobile',
+    skills: ['React', 'Next.js', 'Redux', 'Vite', 'Flutter', 'Angular', 'Tailwind CSS', 'Material UI', 'Ant Design', 'Chart.js'],
   },
   {
     label: 'Backend & APIs',
-    skills: ['Flask', 'Node.js', 'REST API design', 'GraphQL', 'WebSockets', 'Webhooks', 'Axios'],
+    skills: ['Python/Flask', 'Node.js', 'REST API design', 'WebSockets', 'Webhooks', 'Firebase Cloud Functions'],
   },
   {
-    label: 'AI-Assisted Development',
-    skills: ['Claude Code', 'GitHub Copilot', 'Codex'],
+    label: 'AI & LLM',
+    skills: ['LangGraph', 'OpenAI Realtime API', 'Tool/function calling', 'Prompt design', 'LLM output testing', 'Claude Code', 'Codex', 'GitHub Copilot'],
   },
   {
-    label: 'Cloud & Infrastructure',
-    skills: ['Firebase', 'Railway', 'Render', 'Docker', 'Stripe'],
+    label: 'Data & Cloud',
+    skills: ['PostgreSQL', 'Firestore', 'Firebase', 'Azure', 'Docker', 'Railway', 'pandas', 'scikit-learn'],
   },
   {
-    label: 'Testing & CI/CD',
-    skills: [
-      'Jest', 'Vitest', 'React Testing Library', 'pytest', 'TDD',
-      'ESLint', 'Prettier', 'Husky', 'GitLab CI', 'GitHub Actions', 'Git',
-    ],
+    label: 'Delivery & Quality',
+    skills: ['GitHub Actions', 'GitLab CI', 'Jest', 'Vitest', 'React Testing Library', 'Playwright', 'pytest', 'TDD', 'A/B testing', 'WCAG 2.1 AA', 'Core Web Vitals'],
   },
   {
-    label: 'Data',
-    skills: [
-      'Pandas', 'Matplotlib', 'scikit-learn', 'Statistical modelling',
-      'SHAP', 'Power BI', 'Data visualisation',
-    ],
+    label: 'Product & Integrations',
+    skills: ['RevenueCat', 'Revolut', 'Stripe', 'Resend', 'Google Analytics', 'Figma'],
   },
 ]

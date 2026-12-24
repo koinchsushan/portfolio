@@ -15,6 +15,9 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL: 'http://localhost:4310',
+    // Set PLAYWRIGHT_CHANNEL=chrome to use an installed Chrome instead of
+    // Playwright's own download.
+    channel: process.env.PLAYWRIGHT_CHANNEL,
   },
   webServer: {
     command: 'npm run build && npm run start -- -p 4310',

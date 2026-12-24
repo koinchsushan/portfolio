@@ -8,9 +8,13 @@
   --color-label: var(--label);
   --color-bone: var(--bone);
   --color-signal: var(--signal);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-studio: var(--studio);
 
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-body);
+  --font-display: var(--font-anybody);
 
   --text-12: var(--fs-12);
   --text-14: var(--fs-14);
@@ -27,7 +31,7 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
   /* The one header offset for every in-page jump: native anchors, the
      router's scrollIntoView on cross-page arrivals, and Lenis's scrollTo all
      read it. Exactly the fixed header (h-16 plus its 1px position bar), so a
@@ -39,8 +43,7 @@ html {
 body {
   background: var(--color-ground);
   color: var(--color-bone);
-  font-family: var(--font-sans);
-  font-variation-settings: 'wdth' 92;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -49,36 +52,69 @@ body {
   color: var(--color-ground);
 }
 
-/* The typographic idea: one variable family carrying the whole range, the
-   width axis doing as much of the hierarchy's work as size and weight do.
-   Three named steps, each stated as a full family voice rather than a
-   one-off inline style:
-
-   - display  (h1 and the primary section h2s): heavy weight, expanded to
-     125, tracking pulled in tight , the loudest a page can get.
-   - subhead  (h3/h4 sub-headings, component labels): a stepped-down bold at
-     a moderate expansion, present but clearly quieter than display.
-   - body     (the default, set on <body> above): regular weight, nudged
-     narrower than the font's own default width , the quiet voice the other
-     two are heard against.
-
-   Archivo's width axis runs condensed-to-expanded, so display's 125 and
-   body's 92 sit on opposite sides of the font's own neutral 100, and the
-   distance between them is legible even before size or weight are read. */
+/* Two voices. Anybody, whose width axis runs from very narrow to very wide,
+   speaks every headline, so words can physically squeeze and stretch.
+   Atkinson Hyperlegible Next, drawn for legibility, says everything else. */
 .font-display {
+  font-family: var(--font-anybody);
   font-weight: 800;
-  font-variation-settings: 'wdth' 125;
+  font-variation-settings: 'wdth' 112;
 }
 
 .font-subhead {
+  font-family: var(--font-anybody);
   font-weight: 700;
-  font-variation-settings: 'wdth' 108;
+  font-variation-settings: 'wdth' 100;
 }
 
-/* Mono stays small and exact: labels, dates, metrics, stack chips. Tabular
-   figures so numbers in a column never jitter against each other. */
+/* Figures and dates: the body face with tabular numerals, never a mono. */
 .font-mono {
-  font-feature-settings: 'tnum' 1, 'zero' 1;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* ROOMS. One colour per project, taken over completely. Each class repoints
+   the role tokens, so text, rules and focus rings inside stay readable. */
+.room-coral,
+.room-yellow {
+  --bone: var(--ink);
+  --label: var(--ink);
+  --signal: var(--ink);
+  --grid: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.room-coral {
+  --ground: var(--coral);
+}
+.room-yellow {
+  --ground: var(--rail-yellow);
+}
+.room-blue,
+.room-green {
+  --bone: var(--paper);
+  --label: var(--paper);
+  --signal: var(--paper);
+  --grid: color-mix(in srgb, var(--paper) 35%, transparent);
+}
+.room-blue {
+  --ground: var(--airmail-blue);
+}
+.room-green {
+  --ground: var(--table-green);
+}
+.room-coral,
+.room-yellow,
+.room-blue,
+.room-green {
+  background: var(--ground);
+  color: var(--bone);
+}
+/* A paper surface inside a room goes back to ink on paper. */
+.on-paper {
+  --bone: var(--ink);
+  --label: color-mix(in srgb, var(--ink) 74%, var(--paper));
+  --signal: var(--airmail-blue);
+  --grid: color-mix(in srgb, var(--ink) 18%, var(--paper));
+  background: var(--paper);
+  color: var(--ink);
 }
 
 /* The site's one text-motion idea: type resolves out of a soft blur exactly
@@ -227,24 +263,6 @@ a[aria-current='true'] > .link-datum::after {
   content: var(--count, '');
 }
 
-/* The nav's position readout is an instrument, so it ticks when it changes
-   rather than swapping silently. Keyed remount replays it; eight changes
-   over a whole page, not a loop. */
-.readout-tick {
-  animation: readout-tick 260ms var(--ease-resolve) both;
-}
-
-@keyframes readout-tick {
-  from {
-    opacity: 0.4;
-    transform: translateY(-1px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* The mobile menu's items arrive in reading order once the panel is open.
    Opacity and transform only: the panel itself is laid out instantly, so
    nothing below it moves while this plays. */
@@ -266,6 +284,7 @@ a[aria-current='true'] > .link-datum::after {
 
 @media (prefers-reduced-motion: reduce) {
   .link-datum::after,
+  .stretch-link > span:first-child,
   .press,
   .reveal-wipe {
     transition: none;
@@ -273,7 +292,6 @@ a[aria-current='true'] > .link-datum::after {
   .reveal-wipe.reveal-pending {
     clip-path: inset(-6px);
   }
-  .readout-tick,
   .disclose-item {
     animation: none;
   }
@@ -306,44 +324,6 @@ a[aria-current='true'] > .link-datum::after {
    at y~3,200, nowhere near Contact. Without the rule, the browser's load-time
    jump is instant and never crosses Work at all. Next 16 no longer overrides
    this during navigation either, so it cannot sneak back in there. */
-
-/* three writes the size it last measured onto the canvas element as an inline
-   width and height in pixels. If that measurement is ever behind the box it
-   sits in, the canvas stops short and the page ground shows through beneath
-   it as a band. Inline styles can only be beaten with !important, and the
-   trade is worth it: the worst case becomes a flow field stretched by a few
-   percent for one frame instead of a black strip across the hero's bottom
-   edge. Belt to the svh braces in `sections/Hero.tsx`, which is what stops
-   the box from changing size in the first place. */
-.hero-field-layer canvas {
-  width: 100% !important;
-  height: 100% !important;
-}
-
-/* The `lite` capability tier's stand-in for the WebGL hero field: two soft,
-   slow-drifting colour fields (no shader, just background-position) mixed
-   from the same ground/label/signal tokens, held well below the SVG
-   lattice's own contrast so it reads as atmosphere, not a competing shape.
-   Tonal, like every other ramp on the site: the dim field is --label, not a
-   second hue, and only the smaller field carries the one accent. */
-.hero-gradient-mesh {
-  background-image:
-    radial-gradient(circle, color-mix(in srgb, var(--color-label) 40%, transparent) 0%, transparent 62%),
-    radial-gradient(circle, color-mix(in srgb, var(--color-signal) 32%, transparent) 0%, transparent 58%);
-  background-repeat: no-repeat;
-  background-size: 85% 85%, 65% 65%;
-  background-position: 20% 30%, 80% 75%;
-  animation: hero-gradient-drift 26s ease-in-out infinite;
-}
-
-@keyframes hero-gradient-drift {
-  0%, 100% {
-    background-position: 20% 30%, 80% 75%;
-  }
-  50% {
-    background-position: 60% 45%, 30% 60%;
-  }
-}
 
 /* Route transitions (SIGNATURE 3's connective tissue). `RouteTransition`
    only ever calls `document.startViewTransition` where the API exists and
@@ -393,22 +373,153 @@ a[aria-current='true'] > .link-datum::after {
   }
 }
 
-/* Copy that sits over the hero lattice. A soft halo in the page ground
-   suppresses the field right at the letterforms, so the text reads as being
-   in front of the dots rather than tangled in them. Cheaper and far less
-   intrusive than a solid panel, which would cut a rectangle out of the
-   composition. */
-.over-field {
-  text-shadow:
-    0 0 8px var(--color-ground),
-    0 0 18px var(--color-ground),
-    0 0 32px var(--color-ground);
+
+/* NAV. */
+.nav-bar {
+  box-shadow: 0 10px 30px -14px color-mix(in srgb, var(--ink) 45%, transparent);
 }
 
-/* Display type needs a tighter halo than body copy: the same three-stop glow
-   at 104px reads as a blurred edge rather than as separation. */
-.over-field.font-display {
-  text-shadow:
-    0 0 6px var(--color-ground),
-    0 0 14px var(--color-ground);
+/* STRETCH. The label sits over an invisible copy of itself at full width, so
+   the letters have room to open up without pushing their neighbours. */
+.stretch-link {
+  font-family: var(--font-anybody);
+  font-weight: 650;
+  justify-items: center;
+}
+.stretch-link > span:first-child,
+.stretch-link::before {
+  grid-area: 1 / 1;
+}
+.stretch-link::before {
+  content: attr(data-label);
+  visibility: hidden;
+  font-variation-settings: 'wdth' 92;
+}
+.stretch-link > span:first-child {
+  font-variation-settings: 'wdth' 92;
+  transition: font-variation-settings 320ms var(--ease-resolve);
+}
+/* Touch screens have nothing to hover, so labels there keep their compact
+   size and buttons fit side by side. */
+@media (hover: hover) and (pointer: fine) {
+  .stretch-link::before,
+  .stretch-link:hover > span:first-child,
+  .stretch-link:focus-visible > span:first-child,
+  .stretch-link[aria-current='true'] > span:first-child {
+    font-variation-settings: 'wdth' 130;
+  }
+}
+/* The same idea on a solid button. */
+.stretch-button {
+  background: var(--bone);
+  color: var(--ground);
+  border-radius: 999px;
+  padding: 0.8em 1.4em;
+}
+.stretch-button.is-quiet {
+  background: transparent;
+  color: var(--bone);
+  box-shadow: inset 0 0 0 1.5px var(--bone);
+}
+.stretch-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* HEADLINE. Sized in container units, so one width-axis value per line keeps
+   the three lines flush at every screen size. "complex" stays squeezed and
+   "legible" gets all the room, which is the claim the words make. */
+@property --w {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 100;
+}
+.hero-headline {
+  container-type: inline-size;
+}
+.hero-line {
+  display: block;
+  white-space: nowrap;
+  font-size: 17.1cqw;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  --w: var(--fit);
+}
+.hero-line > span {
+  font-variation-settings: 'wdth' var(--letter, var(--w));
+  transition: font-variation-settings 260ms var(--ease-resolve);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line {
+    animation: hero-fit 1.3s var(--ease-draw) 0.15s both;
+  }
+}
+@keyframes hero-fit {
+  from {
+    --w: 58;
+  }
+}
+
+/* ROOM HEADINGS open up as they enter. Sized from their own letter count, so
+   the longest name fits at full width; phones stop at a narrower setting,
+   which buys a larger size. Without scroll timelines they simply sit open. */
+.room-inner {
+  container-type: inline-size;
+  --open: 100;
+  --advance: 0.76;
+}
+@media (min-width: 640px) {
+  .room-inner {
+    --open: 135;
+    --advance: 0.97;
+  }
+}
+.room-title {
+  font-family: var(--font-anybody);
+  font-weight: 800;
+  font-size: min(100cqw / (var(--letters) * var(--advance)), 7.5rem);
+  font-variation-settings: 'wdth' var(--open);
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  white-space: nowrap;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .room-title {
+      animation: room-title linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 38%;
+    }
+  }
+}
+@keyframes room-title {
+  from {
+    font-variation-settings: 'wdth' 50;
+  }
+  to {
+    font-variation-settings: 'wdth' var(--open);
+  }
+}
+
+/* WINDOW LIGHT, from the portrait: two soft panes of brighter wall. */
+.studio-light {
+  background:
+    linear-gradient(90deg, transparent 47%, var(--studio) 48.5%, var(--studio) 51.5%, transparent 53%),
+    var(--paper);
+  transform: skewX(-32deg) rotate(-14deg);
+  filter: blur(14px);
+}
+
+/* SCENES. The still picture shows at once under reduced motion, and without
+   scripts; otherwise SceneStage decides. */
+.scene-poster {
+  display: none;
+}
+.scene-poster[data-show='true'] {
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-poster {
+    display: block;
+  }
 }

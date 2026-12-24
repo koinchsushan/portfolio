@@ -69,12 +69,6 @@ export default function ResearchPage() {
                     <dd className="text-bone">{item.licence}</dd>
                   </>
                 )}
-                {typeof item.forks === 'number' && (
-                  <>
-                    <dt className="text-label">Forks</dt>
-                    <dd className="text-bone">{item.forks}</dd>
-                  </>
-                )}
                 {item.liveDemo === true && (
                   <>
                     <dt className="text-label">Live demo</dt>

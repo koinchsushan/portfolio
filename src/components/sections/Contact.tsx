@@ -49,7 +49,7 @@ export function Contact() {
 
           <div className="flex flex-col gap-8 border-t border-grid pt-8 lg:col-span-4 lg:col-start-9 lg:justify-end lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
             <div>
-              <p className="font-mono text-12 uppercase tracking-[0.14em] text-label">Based in</p>
+              <p className="font-mono text-12 text-label">Based in</p>
               <p className="mt-2 text-16 text-bone">{identity.location}</p>
             </div>
             <ul className="flex flex-col gap-3 font-mono text-14">
@@ -79,13 +79,13 @@ export function Contact() {
           </div>
           <div className="flex flex-col gap-8 lg:col-span-4 lg:col-start-9 lg:border-l lg:border-grid lg:pl-10">
             <div>
-              <p className="font-mono text-12 uppercase tracking-[0.14em] text-label">Reply</p>
+              <p className="font-mono text-12 text-label">Reply</p>
               <p className="mt-2 max-w-[32ch] text-14 leading-relaxed text-label">
                 I read every message myself and reply from {identity.email}.
               </p>
             </div>
             <div>
-              <p className="font-mono text-12 uppercase tracking-[0.14em] text-label">Privacy</p>
+              <p className="font-mono text-12 text-label">Privacy</p>
               <p className="mt-2 max-w-[32ch] text-14 leading-relaxed text-label">
                 Nothing here is stored beyond what it takes to send the email.
               </p>

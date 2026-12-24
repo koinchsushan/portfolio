@@ -27,7 +27,7 @@ export function Trajectory() {
   return (
     <section id="trajectory" aria-labelledby="trajectory-heading" className="border-b border-grid">
       <div className="mx-auto max-w-[1400px] px-6 py-16 sm:py-20">
-        <SectionHeader id="trajectory-heading" heading="Trajectory" headingSize="text-40 sm:text-64" />
+        <SectionHeader id="trajectory-heading" heading="Journey" headingSize="text-40 sm:text-64" />
 
         <TrajectoryAxis roles={roles} education={education} />
 

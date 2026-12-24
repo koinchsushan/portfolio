@@ -1,6 +1,6 @@
 # Working Miniatures, Stage 1 Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** The new look, updated content, the hero scene and the Proponent quote machine, ready for Sushan to try locally.
 
@@ -37,10 +37,10 @@
 
 **Produces:** `CaseStudy.room: { tone: 'coral' | 'yellow' | 'blue'; sentence: string; figure: Metric }`; CSS classes `.room-coral`, `.room-yellow`, `.room-blue`, `.room-green`.
 
-- [ ] Update tests first: the seven palette values, contrast of all five text pairs at 4.5:1 or better, `~4,000` present and `~3,000` absent, seven skill groups, "Nature" absent, every `room.sentence` present. Run, expect failures.
-- [ ] Repoint the old token names (`ground`, `panel`, `grid`, `label`, `bone`, `signal`) at the new palette so later sections follow.
-- [ ] Transcribe the new CV into the content files. Replace the portrait. Remove the boot screen.
-- [ ] Run `npm test`, expect pass. Commit.
+- [x] Update tests first: the seven palette values, contrast of all five text pairs at 4.5:1 or better, `~4,000` present and `~3,000` absent, seven skill groups, "Nature" absent, every `room.sentence` present. Run, expect failures.
+- [x] Repoint the old token names (`ground`, `panel`, `grid`, `label`, `bone`, `signal`) at the new palette so later sections follow.
+- [x] Transcribe the new CV into the content files. Replace the portrait. Remove the boot screen.
+- [x] Run `npm test`, expect pass. Commit.
 
 ### Task 2: SceneStage
 
@@ -52,7 +52,7 @@
 - `<StudioCanvas paused camera shadowArea onFail>`; `useActiveFrame(cb: (dt: number, state: RootState) => boolean)`, which keeps drawing while `cb` returns true
 - `readScenePalette(): ScenePalette` with keys `studio ink paper coral yellow blue green`
 
-- [ ] Tests: static tier shows the poster and never calls children; `onFail` swaps to the poster. Implement. Run. Commit.
+- [x] Tests: static tier shows the poster and never calls children; `onFail` swaps to the poster. Implement. Run. Commit.
 
 ### Task 3: Scene rules
 
@@ -61,29 +61,29 @@
 **Produces:**
 - `type QuotePhase = 'idle' | 'feeding' | 'reading' | 'filling' | 'done'`
 - `quoteReducer(state: QuoteState, event: { type: 'feed'; email: number } | { type: 'advance' }): QuoteState`, `PHASE_MS: Record<QuotePhase, number>`
-- `isThrownIn(release: { x: number; vx: number }, slotX: number): boolean`, true when `x + vx * 0.25 >= slotX`
-- `knollLayout(counts: Record<PieceKind, number>, columns: number): Slot[]`, where no two footprints overlap
+- `isThrownIn(release: { x; y; vx; vy }, hopper: { x; y }, radius: number): boolean`, true when the next 0.25s of flight passes within `radius` of the hopper
+- `knollLayout(rows: PieceKind[][], width: number, rowGap?: number): Slot[]`, where no two footprints overlap
 
-- [ ] Tests: feeding while busy is ignored; feeding after `done` starts a new quote; a throw away from the slot is false; layout footprints never overlap; every sample email's fields appear in its own text. Implement. Run. Commit.
+- [x] Tests: feeding while busy is ignored; feeding after `done` starts a new quote; a throw away from the slot is false; layout footprints never overlap; every sample email's fields appear in its own text. Implement. Run. Commit.
 
 ### Task 4: Hero
 
 **Files:** Create `src/components/scenes/hero/{HeroScene,pieces,Headline}.tsx`. Rewrite `src/components/sections/Hero.tsx`. Delete old hero field files.
 
-- [ ] Headline is one `h1` with three justified lines, letters widening near the pointer. The accessible name is the plain sentence.
-- [ ] About 40 pieces (24 on lite), one instanced mesh per kind, loose for 0.9s then tidy. Pointer pushes them, dragging or the "Scatter" button loosens them, scrolling away loosens them.
-- [ ] Check in the browser. Commit.
+- [x] Headline is one `h1` with three justified lines, letters widening near the pointer. The accessible name is the plain sentence.
+- [x] About 40 pieces (24 on lite), one instanced mesh per kind, loose for 0.9s then tidy. Pointer pushes them, dragging or the "Scatter" button loosens them, scrolling away loosens them.
+- [x] Check in the browser. Commit.
 
 ### Task 5: Rooms and the quote machine
 
 **Files:** Create `src/components/sections/ProjectRoom.tsx`, `src/components/scenes/quote/{QuoteScene,QuoteMachine,textures}.tsx`. Rewrite `src/components/sections/Work.tsx`. Delete `PinnedStory.tsx`, `ScrollPinDriver.tsx`.
 
-- [ ] Each room shows name, role, dates, sentence, figure and link as page text. Foundermatcha and Viveka hold their existing diagram on a paper panel until stage 2.
-- [ ] Quote machine: drag or press an email, phases follow `PHASE_MS`, details fly to the card, result announced in text. One demonstration plays when first seen and untouched.
-- [ ] Test: pressing an email button announces its quote in the static tier. Check in the browser. Commit.
+- [x] Each room shows name, role, dates, sentence, figure and link as page text. Foundermatcha and Viveka hold their existing diagram on a paper panel until stage 2.
+- [x] Quote machine: drag or press an email, phases follow `PHASE_MS`, details fly to the card, result announced in text. One demonstration plays when first seen and untouched.
+- [x] Test: pressing an email button announces its quote in the static tier. Check in the browser. Commit.
 
 ### Task 6: Verify
 
-- [ ] Capture still pictures of both finished scenes to `public/scenes/`.
-- [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, `npm run test:a11y`, plus a no-overflow check at 320, 390, 768 and 1440 px, and up-front JavaScript against the `main` figure.
-- [ ] Review screenshots on desktop, phone and reduced motion. Fix in one batch. Commit.
+- [x] Capture still pictures of both finished scenes to `public/scenes/`.
+- [x] `npm test`, `npm run lint`, `npx tsc --noEmit`, `npm run test:a11y`, plus a no-overflow check at 320, 390, 768 and 1440 px, and up-front JavaScript against the `main` figure.
+- [x] Review screenshots on desktop, phone and reduced motion. Fix in one batch. Commit.

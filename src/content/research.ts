@@ -5,15 +5,15 @@ import type { ResearchItem } from './types'
 // though the flight price study was Sushan's dissertation.
 export const research: ResearchItem[] = [
   {
-    title: 'Behavioural trial-replay research platform',
+    title: 'How people solve a card puzzle',
     repo: 'github.com/koinchsushan/CardsProblemAnalysis',
-    year: '2025',
-    stack: ['Python', 'Flask', 'Chart.js', 'Pandas', 'Matplotlib'],
+    year: '2025/26',
+    stack: ['Python', 'Flask', 'Pandas', 'Chart.js', 'SQLite', 'Render'],
     licence: 'MIT',
-    forks: 3,
     liveDemo: false,
+    summary: 'I led the engineering, and co-authored the paper. Blank hint cards roughly doubled success.',
     blurb:
-      "A live web application replacing three researchers' separate local Python scripts, covering 845 trials from 228 participants. Self-service dataset upload, validated, atomically written and revertible in one click, is backed by a 21-test suite, and an interactive visualisation layer (animated trial replay, spatial heatmaps, learning curves, error-pattern breakdowns across eight analyses) is unified by a tokenised design system with full dark mode. Published open source under MIT with a contributor guide and documented releases; co-authoring the resulting paper on the blank-card hint effect.",
+      "A psychology study by London Metropolitan University and the University of Sussex, covering 845 trials from 228 participants in four conditions. I led the engineering, combining five researchers' separate analyses into one web app with trial replay, heatmaps and an eight-part dashboard, and wrote about 77% of the code. New datasets can be uploaded, checked and rolled back in one click, backed by 21 tests. The tools surfaced that hint cards roughly doubled success. The paper is under review.",
   },
   {
     title: 'Forecasting UK housing affordability risk',

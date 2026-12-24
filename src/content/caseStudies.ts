@@ -1,11 +1,9 @@
 import type { CaseStudy } from './types'
 
-// Every situation/decision paragraph below is prose built from spec §2's CV
-// bullets, plus the verified public context spec §2 records for each
-// employer/client (Viveka Health's five product areas, Proponent's scale).
-// No metric, date, title or outcome here goes beyond what §2 states. The
-// internal quotation product name is never written , only "an ML-powered
-// quotation system", per spec §2's binding confidentiality rule.
+// Facts come from the CV dated 18 December 2026. Where an earlier CV carries
+// an achievement the new one leaves out, it appears here and nowhere else.
+// The internal quotation product name is never written, only "a machine
+// learning quotation system", per the original spec's confidentiality rule.
 export const caseStudies: CaseStudy[] = [
   {
     slug: 'foundermatcha',
@@ -14,21 +12,28 @@ export const caseStudies: CaseStudy[] = [
     employer: 'Foundermatcha',
     role: 'Software Engineer',
     dates: 'Jun 2026 - Current',
-    stack: ['React', 'TypeScript', 'Flutter', 'Python/Flask', 'Firebase'],
+    stack: ['TypeScript', 'React', 'Flutter', 'Python/Flask', 'LangGraph', 'Firebase'],
     situation: [
-      'Foundermatcha is an early-stage AI matchmaking startup in London with a live product and roughly 3,000 users. Support ran through email alone, and networking on the platform (invites, connections, group conversations) had no dedicated layer of its own.',
-      "Chat had grown surface by surface without a shared foundation: four divergent implementations existed side by side across the product, each maintained separately, while the company also wanted to open matching to a second member type alongside its existing LangGraph-powered conversational AI.",
+      'Foundermatcha is an early-stage AI matching platform on iOS, Android and web, with around 4,000 users.',
+      'The business depends on conversations staying on the platform, and on new people seeing its value before they lose interest.',
     ],
     constraint:
-      'The four chat implementations were already powering all five live product surfaces, so consolidating them had to happen underneath a shipping product on two-week cycles rather than as a parallel rewrite.',
+      'Four engineers cover the mobile app, web, admin panel and AI backend, and features go from written proposal to production on weekly cycles.',
     decision: [
-      'The four chat implementations were consolidated into a single shared component layer that now powers all five product surfaces, followed by an app-wide design-system pass to a Figma spec unifying tokens and the CTA system across the product.',
-      "Separately, a dedicated networking layer (shareable invite codes, email invites that auto-connect at signup, and group chats) was built with its own group data model so networking activity stayed out of the matching pool, doubling connections made on the platform. Real-time in-app chat, built from scratch, replaced email-only support inside the same React/TypeScript admin panel staff already used.",
+      'I designed and own the trust and safety system, built from scratch, that keeps conversations on the platform across text, media and calls. No false positives have been reported since launch.',
+      'I built voice and text onboarding on LangGraph and the OpenAI Realtime API, with a guest experience that comes before sign-up. I write the assistants\' prompts and test them against sample conversations, so hallucinations are caught before release.',
     ],
     outcomes: [
-      { value: '2×', label: 'connections made on the platform' },
-      { value: '~3,000', label: 'users on the live product' },
-      { value: '4 → 1', label: 'chat implementations consolidated into one shared layer, across 5 surfaces' },
+      { value: '~4,000', label: 'users on the live product' },
+      { value: '2×', label: 'connections made, after I designed the networking layer' },
+      { value: '4 → 1', label: 'chat systems merged into one shared layer' },
+    ],
+    also: [
+      'Co-built subscriptions across the App Store, Google Play and web checkout, with safeguards against duplicate billing.',
+      'Replaced a third-party email marketing tool with an in-house newsletter platform.',
+      'Replaced email-only support with in-app chat and an admin help desk.',
+      'Built call scheduling across app, web and backend.',
+      'Added stricter data-access rules, a staging environment that deploys like production, and mandatory app updates.',
     ],
     links: [
       { label: 'foundermatcha.com', href: 'https://foundermatcha.com/' },
@@ -36,62 +41,84 @@ export const caseStudies: CaseStudy[] = [
       { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.foundermatcha.fm' },
     ],
     diagram: 'converge',
+    room: {
+      tone: 'coral',
+      sentence:
+        'I build AI onboarding, trust and safety, and billing for a founder-matching app, as one of four engineers.',
+      figure: { value: '~4,000', label: 'users' },
+    },
   },
   {
     slug: 'viveka-health',
     index: '02',
     client: 'Viveka Health',
     employer: 'Viveka Services',
-    role: 'Frontend Software Engineer',
+    role: 'Frontend Engineer',
     dates: 'Jul 2024 - Mar 2025',
-    stack: ['TypeScript', 'Single-SPA', 'Redux', 'Git'],
+    stack: ['TypeScript', 'React', 'Single-SPA', 'Redux', 'PostgreSQL'],
     situation: [
-      'Viveka Health sells AI-powered union benefits administration to labor union fund administrators, across five product areas: Mobile App & Customer Experience, Eligibility & Enrollment Management, Claims Administration & Payments, Remittance Reporting & Processing, and Fraud & Transparency. The platform served 450,000+ union members.',
-      'Every squad shipped through one coordinated release train, and a shared UI layer that predated the platform\'s growth left global and async state across eligibility processing, contract configuration and employee data management prone to cross-module inconsistencies that surfaced stale records to users.',
+      'Viveka Health is a US healthcare benefits platform serving more than 450,000 users, covering eligibility, claims, payments, remittance and fraud.',
+      'Every squad shipped through one coordinated release train, and people refreshed the page by hand to see whether a file had finished processing.',
     ],
-    constraint:
-      "The platform's five product areas shipped through one coordinated release train, so any squad's change had to be coordinated and re-tested against all five before every deploy.",
+    constraint: 'One shared release train meant a change in any product area had to wait for all the others.',
     decision: [
-      'Micro-frontend modules were shipped with Single-SPA, splitting the single release train into independent per-squad deployments mapped onto the platform\'s own product boundaries: Mobile App & Customer Experience, Eligibility & Enrollment, Claims Administration & Payments, Remittance Reporting & Processing, and Fraud & Transparency.',
-      'A shared React component library (Material UI, Styled-components) built to WCAG 2.1 AA gave every squad one accessible, Figma-accurate source of UI truth, while global and async state across eligibility processing, contract configuration and employee data management was re-architected to resolve the cross-module inconsistencies that had been surfacing stale records.',
-      'Route-level code splitting, lazy loading and tree shaking across the Webpack and Vite build cut bundle size by roughly 30% and lifted Core Web Vitals on the highest-traffic workflows. The frontend GitLab CI pipeline was owned end to end, with Jest and React Testing Library coverage driven under TDD and PRs reviewed for architecture, consistency and accessibility regressions.',
+      'I shipped micro-frontend modules with Single-SPA, so each squad could deploy on its own.',
+      'Eligibility files now report their status live over WebSockets, with reconnect and fallback handling. I agreed API contracts, filtering and pagination with backend engineers, and wrote PostgreSQL queries to track data bugs to their source.',
     ],
     outcomes: [
-      { value: '450,000+', label: 'union members served by the platform' },
-      { value: '~30%', label: 'bundle size reduction on the highest-traffic workflows' },
-      { value: '5', label: 'independently-deploying module lanes replacing one release train' },
+      { value: '450,000+', label: 'users on the platform' },
+      { value: '~30%', label: 'smaller bundle, with better Core Web Vitals on the busiest workflows' },
+      { value: '5', label: 'product areas able to deploy independently' },
+    ],
+    also: [
+      'Designed and built the shared React component library to WCAG 2.1 AA, used by two to three squads.',
+      'Owned the frontend GitLab CI pipeline, so every merge to main was ready to release.',
+      'Rebuilt global and async state so stale records stopped reaching users.',
     ],
     links: [{ label: 'vivekahealth.com', href: 'https://www.vivekahealth.com/' }],
     diagram: 'split',
+    room: {
+      tone: 'yellow',
+      sentence: 'I helped replace one shared release train with modules each squad could ship on its own.',
+      figure: { value: '450,000+', label: 'users' },
+    },
   },
   {
     slug: 'proponent',
     index: '03',
     client: 'Proponent',
     employer: 'Javra Software',
-    role: 'Frontend Software Engineer',
+    role: 'Frontend Engineer',
     dates: 'Mar 2022 - Jun 2024',
-    stack: ['React', 'TypeScript', 'Chart.js', 'Ant Design'],
+    stack: ['React', 'TypeScript', 'Canvas', 'Node.js', 'Docker', 'Azure'],
     situation: [
-      "Proponent is the world's largest independent, employee-owned aerospace parts distributor: roughly $114M revenue, 600+ staff, and 12 facilities across 8 countries serving MRO, OEM and commercial airline markets. Its operations team processed 10,000+ emails a day by hand to generate quotes, a fragmented manual process that increasingly needed additional headcount just to keep pace with volume.",
-      'Javra Software, working remotely from the Netherlands as engineering partner, was building the React and TypeScript frontend for an ML-powered quotation system meant to turn that email stream into structured data, alongside interactive Chart.js dashboards for client stakeholders and an Ant Design component library shared across multiple client products by a 4-6 engineer team.',
+      'Proponent is an aerospace parts distributor. Its operations team turned more than 10,000 emails a day into quotes by hand.',
+      'At Javra Software, its engineering partner, I joined as an intern and became a frontend developer on the system built to replace that work.',
     ],
-    constraint:
-      "The 10,000+ daily emails arrived as unstructured free text, so a quote could only reach the operations team's process once that text had been reliably converted into structured fields.",
+    constraint: 'The emails were free text, so nothing could be quoted until the details inside had become reliable fields.',
     decision: [
-      'The React and TypeScript frontend for the ML-powered quotation system turned that unstructured email stream into structured quote fields, replacing the fragmented manual process and letting the operations team handle quote volume that had previously required additional headcount.',
-      'Interactive Chart.js dashboards gave client stakeholders visibility into the data, and a shared Ant Design component library, adopted across multiple client products by the 4-6 engineer team, cut per-feature build time by 20-30%. React components were embedded directly into live jQuery and .NET MVC systems, enabling incremental modernisation without a rewrite or service interruption, while state management and responsive UI stayed consistent across 3+ concurrent client products.',
+      'I built the React and TypeScript frontend for a machine learning quotation system that extracts structured data from those emails, replacing a manual process that would otherwise have needed more staff.',
+      'I designed interactive dashboards with client stakeholders, and embedded React components into live jQuery and .NET MVC systems, so older software could be modernised without a rewrite.',
     ],
     outcomes: [
-      { value: '10,000+', label: 'emails processed per day by the quotation system' },
-      { value: '20-30%', label: 'per-feature build time cut via the shared Ant Design component library' },
-      { value: '3+', label: 'concurrent client products kept consistent in state and UI' },
+      { value: '10,000+', label: 'emails processed a day' },
+      { value: '20-30%', label: 'less build time per feature, through a shared component library' },
+    ],
+    also: [
+      'Built a canvas logo customiser for an e-commerce client, with upload, drag, resize, rotate and live product preview.',
+      'Developed against a mock API and a docker-compose stack before the backend was ready, then deployed the frontend to Azure.',
+      'Maintained an Ant Design component library used across client products by a team of four to six.',
     ],
     links: [
       { label: 'proponent.com', href: 'https://www.proponent.com/' },
       { label: 'javra.com', href: 'https://javra.com/' },
     ],
     diagram: 'extract',
+    room: {
+      tone: 'blue',
+      sentence: 'I built the interface for a machine-learning system that turns emails into structured quotes.',
+      figure: { value: '10,000+', label: 'emails a day' },
+    },
   },
 ]
 

@@ -68,19 +68,19 @@ test.describe('keyboard', () => {
 test.describe('reduced motion renders a complete static composition', () => {
   test.use({ reducedMotion: 'reduce' })
 
-  test('home page has no canvas, no pinning, and readable headings', async ({ page }) => {
+  test('home page has no canvas, still pictures, and readable headings', async ({ page }) => {
     await page.goto('/')
     await page.waitForLoadState('networkidle')
 
-    // No WebGL canvas anywhere: `HeroCanvas` and `StackCanvas` both gate
-    // their `full`/`lite`-tier layers behind `useCapability`, which resolves
+    // No WebGL canvas anywhere: `SceneStage` and `StackCanvas` gate
+    // their 3D behind `useCapability`, which resolves
     // to `static` whenever `prefers-reduced-motion: reduce` is set.
     await expect(page.locator('canvas')).toHaveCount(0)
 
-    // No pinned case study: `PinnedStory` only ever sets `data-pinned="true"`
-    // on the `full` tier.
-    const pinnedStudies = page.locator('[data-pinned="true"]')
-    await expect(pinnedStudies).toHaveCount(0)
+    // The finished still pictures stand in, and the controls still answer.
+    await expect(page.locator('.scene-poster').first()).toBeVisible()
+    await page.getByRole('button', { name: /quote pls/i }).click()
+    await expect(page.getByTestId('quote-result')).toContainText('part QR-07, quantity 40')
 
     // Every heading in the static composition is present and carries real
     // text (the reveal-text safety net keeps this true even before any
@@ -107,4 +107,27 @@ test.describe('reduced motion renders a complete static composition', () => {
     const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze()
     expect(results.violations).toEqual([])
   })
+})
+
+test.describe('layout holds at every width', () => {
+  for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900]]) {
+    test(`nothing overflows sideways at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height })
+      await page.goto('/')
+      await page.waitForLoadState('networkidle')
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+      // Rooms clip their contents, so a title that is too long would be cut
+      // off rather than widen the page. Measure the words themselves.
+      const cut = await page.evaluate(() =>
+        [...document.querySelectorAll('.hero-line, .room-title')]
+          .filter((node) => {
+            const range = document.createRange()
+            range.selectNodeContents(node)
+            return range.getBoundingClientRect().right > window.innerWidth
+          })
+          .map((node) => node.textContent),
+      )
+      expect(cut).toEqual([])
+    })
+  }
 })

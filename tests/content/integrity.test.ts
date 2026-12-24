@@ -44,6 +44,14 @@ describe('case studies', () => {
     }
   })
 
+  it('gives every study a room with one sentence and one figure', () => {
+    expect(caseStudies.map((c) => c.room.tone)).toEqual(['coral', 'yellow', 'blue'])
+    for (const cs of caseStudies) {
+      expect(cs.room.sentence.match(/\./g)).toHaveLength(1)
+      expect(cs.outcomes.some((o) => o.value === cs.room.figure.value)).toBe(true)
+    }
+  })
+
   it('resolves by slug', () => {
     expect(getCaseStudy('proponent')?.client).toBe('Proponent')
     expect(getCaseStudy('nope')).toBeUndefined()
@@ -55,7 +63,8 @@ describe('CV metrics are exact', () => {
   it('uses the verified figures', () => {
     expect(all).toContain('450,000+')
     expect(all).toContain('10,000+')
-    expect(all).toContain('~3,000')
+    expect(all).toContain('~4,000')
+    expect(all).not.toContain('3,000')
   })
 
   it('never claims the employer forward-looking targets', () => {
@@ -73,9 +82,11 @@ describe('research', () => {
   it('records the CardsProblemAnalysis facts', () => {
     const cards = research.find((r) => r.repo.endsWith('CardsProblemAnalysis'))!
     expect(cards.licence).toBe('MIT')
-    expect(cards.forks).toBe(3)
     expect(cards.blurb).toContain('845')
     expect(cards.blurb).toContain('228')
+    expect(cards.blurb).toContain('five researchers')
+    // The journal is deliberately unnamed while the paper is under review.
+    expect(JSON.stringify([research, roles])).not.toMatch(/Nature/)
   })
 })
 
@@ -92,8 +103,8 @@ describe('roles and education', () => {
 })
 
 describe('skills', () => {
-  it('keeps the ten CV groupings', () => {
-    expect(skillGroups).toHaveLength(10)
+  it('keeps the seven CV groupings', () => {
+    expect(skillGroups).toHaveLength(7)
     expect(skillGroups[0].label).toBe('Languages')
   })
 })
