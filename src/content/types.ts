@@ -7,9 +7,6 @@
 /** A single verified figure with its label, e.g. { value: '450,000+', label: 'union members' }. */
 export type Metric = { value: string; label: string }
 
-/** The three generative diagrams used across the home page and case study routes. */
-export type DiagramId = 'converge' | 'split' | 'extract'
-
 /** An outbound link attached to a piece of content. */
 export type Link = { label: string; href: string }
 
@@ -47,7 +44,6 @@ export interface CaseStudy {
   decision: string[]
   outcomes: Metric[]
   links: Link[]
-  diagram: DiagramId
   /** Other shipped work, one line each, listed after the main story. */
   also: string[]
   /** How the study appears as a room on the home page. */

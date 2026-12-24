@@ -1,58 +1,65 @@
 # Sushan Sunuwar, portfolio
 
-The personal site of Sushan Sunuwar, a Software Engineer in London working across product engineering, AI/ML and data science.
+The personal site of Sushan Sunuwar, a software engineer in London working across product, full-stack and AI features.
 
 **Live:** [sushansunuwar.vercel.app](https://sushansunuwar.vercel.app/)
 
 ## The idea
 
-Most of the work this site is about cannot be shown. The commercial engagements are enterprise B2B systems with no public interface, so there is no screenshot gallery to build, and the site does not fake one.
+Most of the work this site is about cannot be shown: it is private enterprise software. So each project is a small 3D machine you can operate. In a few seconds you do the thing the project did, which says more than a paragraph about it.
 
-Instead it argues that the work is systems thinking by being a system itself. Each case study renders its real engineering problem as a diagram that builds as you read, and the site's own craft (its tokens, its motion budget, its accessibility) is the portfolio piece the client work cannot be.
+| Scene | What you do | What it stands for |
+|---|---|---|
+| Hero | Scatter the pieces and watch them tidy themselves | Making complex systems legible |
+| Foundermatcha | Talk to an orb, send messages through a gate | AI onboarding, trust and safety |
+| Viveka Health | Pull a lever and split one train into five | Micro-frontends replacing a release train |
+| Proponent | Throw in a messy email, get a clean quote | Structured data from 10,000+ emails a day |
+| Card puzzle | Solve the study's own puzzle, see where people put their cards | A psychology study with 845 trials |
+| Skills | Throw a pile of blocks about | The CV's skills |
 
-Visually it is a dark instrumentation language: a warm near-black ground, a graticule of hairlines, tonal ramps, and one accent. Things on the page read like instruments taking a reading: signal resolving out of noise.
+The scenes are illustrations, and say so. None of them copies a client's real product, and the Foundermatcha scene never hints at how the real system makes its decisions. The facts about each project are ordinary page text, so nobody has to play to read them.
 
-## What's on the site
+## Pages
 
 | Route | What it is |
 |---|---|
-| `/` | Hero, headline figures, selected work, research, technical stack, trajectory, about, contact |
-| `/work/[slug]` | A full case study (situation, constraint, decision, outcome) with its diagram |
-| `/research` | The research studies in full |
-| `/resume` | The CV as a PDF, served inline so it opens in its own tab |
-| `/api/contact` | Handles the contact form and sends the message by email |
+| `/` | Hero, three project rooms, the card study, skills, journey, contact |
+| `/work/[slug]` | A case study: its scene, then the problem, what was built and what changed |
+| `/research` | Three studies, each with something to try |
+| `/resume` | The CV as a PDF |
+| `/api/contact` | Sends the contact form by email |
 
-The home page and each case study generate their own Open Graph image, and the site serves `robots.txt` and `sitemap.xml`.
+Every page draws its own share image. The site also serves `robots.txt` and `sitemap.xml`.
 
 ## Stack
 
 - **Next.js 16** (App Router), **React 19**, **TypeScript** (strict)
 - **Tailwind CSS v4** over CSS custom properties
-- **three.js** with **React Three Fiber** for the hero's hand-written curl-noise shader and the interactive stack object
-- **GSAP ScrollTrigger** for the pinned case studies, **Lenis** for smooth scrolling
-- **Zod** for validating the contact form on both client and server, **Resend** for sending it
+- **three.js** with **React Three Fiber**, and **Rapier** physics for the skills pile
+- **Lenis** for smooth scrolling
+- **Zod** to validate the contact form, **Resend** to send it
 - **Phosphor** icons, **Simple Icons** for technology marks
-- **Vitest** and Testing Library for unit tests, **Playwright** with axe for accessibility
+- **Vitest** and Testing Library, **Playwright** with axe
 
-## How it's built
+## How it is built
 
-**Content is the single source of truth.** Every fact on the site lives in [`src/content/`](src/content), transcribed from the CV. Components import from there and never hardcode a name, date, metric or claim, so the copy can be reviewed in one place.
+**Facts live in one place.** Everything the site claims is in [`src/content/`](src/content), taken from the CV or from a source named beside it. Components never state a name, date or figure themselves.
 
-**Design tokens.** The whole palette is six colours in [`src/styles/tokens.css`](src/styles/tokens.css), mapped into Tailwind in [`src/app/globals.css`](src/app/globals.css). There is exactly one accent, `--signal`. Components never use a raw hex value, and a test enforces that. Type is Archivo (a variable family whose width axis carries much of the hierarchy) with Spline Sans Mono for labels, dates and figures. Motion shares one set of easing and duration tokens.
+**Rules are separate from pictures.** What each scene does (whether a puzzle is solved, whether an email was thrown in, what the train says) is plain functions in [`src/lib/scenes/`](src/lib/scenes) with unit tests. The 3D acts out that state and never decides it.
 
-**A three-tier motion budget.** [`src/lib/useCapability.ts`](src/lib/useCapability.ts) sorts every visitor into one of three tiers:
+**One stage for every scene.** [`SceneStage`](src/components/scenes/SceneStage.tsx) decides what each visitor gets:
 
-| Tier | Who gets it | What they get |
-|---|---|---|
-| `full` | Capable desktop hardware | WebGL hero and stack object, pinned case studies |
-| `lite` | Phones, tablets, narrow viewports | The same WebGL layers at lower resolution, no scroll pinning |
-| `static` | Reduced motion, no WebGL, or low memory or cores | A complete static composition: no canvas, no pinning, diagrams fully built |
+| Visitor | Gets |
+|---|---|
+| Capable desktop | The full scene, with drag and throw |
+| Phone or tablet | The same scene, lighter, with tap instead of throw. A swipe always scrolls the page |
+| Motion turned off, or no 3D support | A picture of the finished scene, and the same working buttons |
 
-`prefers-reduced-motion` always lands on `static`, and that tier is designed as a finished page rather than a page with animation switched off. No text on the site depends on animation to be readable: every reveal renders complete on the server and without JavaScript.
+It also loads each scene just before it is needed, pauses it when out of view, and falls back to the picture if anything fails. Three.js is never part of the first load.
 
-**Heavy code loads only when it's needed.** three.js, GSAP and the stack object's icons are split out of the initial bundle and load only as their section approaches.
+**Accessible throughout.** Every scene has ordinary buttons and announces its result as text. The site targets WCAG 2.1 AA, and every page is scanned in a real browser.
 
-**Accessibility** targets WCAG 2.1 AA. Every route is scanned with axe in a real browser, keyboard navigation is tested, and the 3D stack object has a full set of focusable controls alongside it, so nothing it shows is visual-only.
+**Design tokens.** Colours are in [`src/styles/tokens.css`](src/styles/tokens.css). Each project owns one colour, and a `.room-*` class makes everything inside it readable. Headlines use Anybody, whose letters stretch from very narrow to very wide; everything else is Atkinson Hyperlegible Next.
 
 ## Running it locally
 
@@ -70,20 +77,16 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 ### Environment
 
-The site builds and runs with no environment variables at all. Only the contact form's email send needs them.
-
-```bash
-cp .env.local.example .env.local
-```
+The site runs with no environment variables. Only sending the contact form needs them: copy `.env.local.example` to `.env.local` and fill it in.
 
 | Variable | Purpose |
 |---|---|
-| `RESEND_API_KEY` | A [Resend](https://resend.com/api-keys) API key. Without it, `POST /api/contact` returns `503` and sends nothing. |
-| `CONTACT_TO` | Where submitted messages are delivered. Defaults to the site owner's address. |
+| `RESEND_API_KEY` | A [Resend](https://resend.com/api-keys) API key. Without it the form returns `503` and sends nothing. |
+| `CONTACT_TO` | Where messages go. Defaults to the site owner's address. |
 
-The contact route also rate-limits by IP, rejects submissions made faster than a person could type them, and quietly discards anything that fills the hidden honeypot field.
+The contact route also limits messages by IP address, rejects anything sent faster than a person could type, and quietly drops submissions that fill a hidden field.
 
-## Scripts
+## Commands
 
 | Command | What it does |
 |---|---|
@@ -91,52 +94,36 @@ The contact route also rate-limits by IP, rejects submissions made faster than a
 | `npm run build` | Production build |
 | `npm run start` | Serve the production build |
 | `npm run lint` | ESLint |
-| `npm test` | Vitest unit tests, once |
-| `npm run test:watch` | Vitest in watch mode |
-| `npm run test:a11y` | Playwright and axe against a fresh production build, which it builds and serves itself on port 4310 |
+| `npm test` | Unit tests |
+| `npm run test:a11y` | Browser and accessibility tests, against a fresh production build |
+| `node scripts/capture-stills.mjs` | Photograph the finished scenes again, after changing how one looks. Needs the dev server running |
 
-## Tests
+The last two need a browser. Set `PLAYWRIGHT_CHANNEL=chrome` to use an installed Chrome instead of Playwright's own download. The share images use PNG copies of the same stills, in `src/assets/og`.
 
-The unit suite covers content integrity (the verified figures, the right number of studies and roles), the contact schema and route, capability detection, and rendering of the home page and every case study page. It also enforces house rules that are easy to break by accident:
+## What the tests protect
 
-- no raw hex colours in any component
-- no em dashes or en dashes in any source file
-- no phone number rendered anywhere
-- a confidentiality guard that scans the repo for forbidden terms by SHA-256, so the terms themselves never appear in this public repository
-- the count-up animation always lands on the exact figure from the content
+Beyond the usual, the suite holds some rules that are easy to break by accident:
 
-The accessibility suite checks every route for WCAG 2.1 AA violations, checks keyboard focus, and confirms that reduced motion gives a complete static page with no canvas and no pinning.
+- every figure on the site matches its source, and the study charts agree with the studies' own results
+- no phone number appears anywhere, including inside the served PDF
+- a guard scans the repository for confidential terms by hash, so the terms themselves never appear here
+- no raw colours in components, and no em or en dashes in source files
+- text and background colours meet WCAG AA contrast
+- nothing overflows from 320 to 1440 pixels wide
 
-## Project structure
+## Data
 
-```
-src/
-  app/            routes, layout, API, OG images, robots, sitemap, favicons
-  components/
-    sections/     the home page sections, in page order
-    case-study/   the /work/[slug] template
-    graphics/     SVG diagrams, the trajectory axis, static stand-ins for the 3D
-    three/        the WebGL hero shader and the stack object
-    motion/       pinning, smooth scroll, in-page navigation, reveals
-    primitives/   links, figures, headers and other small building blocks
-    layout/       nav, footer, skip link
-  content/        every fact on the site, and the only place facts live
-  lib/            capability tiers, reveal hooks, scrolling, schemas
-  styles/         design tokens
-tests/            unit, content, guard and accessibility tests
-docs/
-  superpowers/    the original design spec and build plan
-  brand/          the monogram source
-public/           the CV PDF and the portrait
-```
+- House price ratios: [Office for National Statistics](https://www.ons.gov.uk/peoplepopulationandcommunity/housing/bulletins/housingaffordabilityinenglandandwales/2024), Open Government Licence v3.0
+- Card placements: totals from [CardsProblemAnalysis](https://github.com/koinchsushan/CardsProblemAnalysis), MIT
+- Flight price results: [flight-price-dissertation](https://github.com/koinchsushan/flight-price-dissertation)
 
 ## Deployment
 
-Hosted on [Vercel](https://vercel.com). Every push to `main` deploys to production automatically. Set `RESEND_API_KEY` (and optionally `CONTACT_TO`) in the Vercel project's environment variables to enable the contact form.
+Hosted on [Vercel](https://vercel.com). Every push to `main` goes live automatically.
 
 ## Design documents
 
-- [Design spec](docs/superpowers/specs/2026-09-07-portfolio-design.md): the goal, content rules, visual system and risk table
-- [Build plan](docs/superpowers/plans/2026-09-07-portfolio-site.md): how the site was put together
+- [Working miniatures design](docs/superpowers/specs/2026-12-24-working-miniatures-design.md): the current design
+- [Original design](docs/superpowers/specs/2026-09-07-portfolio-design.md): superseded, except for its confidentiality rules
 
-> **Note for contributors and AI agents:** this project runs a newer Next.js than most training data describes. Read [`AGENTS.md`](AGENTS.md) and the guides in `node_modules/next/dist/docs/` before writing Next.js-specific code.
+> **For contributors and AI agents:** this project runs a newer Next.js than most training data describes. Read [`AGENTS.md`](AGENTS.md) first.

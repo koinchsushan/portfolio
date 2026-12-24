@@ -14,4 +14,7 @@ export const body = Atkinson_Hyperlegible_Next({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-body',
+  // Next has no size data for this face, so name plain fallbacks ourselves.
+  adjustFontFallback: false,
+  fallback: ['system-ui', 'sans-serif'],
 })

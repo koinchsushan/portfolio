@@ -40,7 +40,6 @@ export const caseStudies: CaseStudy[] = [
       { label: 'App Store', href: 'https://apps.apple.com/gb/app/foundermatcha/id6502861320' },
       { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.foundermatcha.fm' },
     ],
-    diagram: 'converge',
     room: {
       tone: 'coral',
       sentence:
@@ -76,7 +75,6 @@ export const caseStudies: CaseStudy[] = [
       'Rebuilt global and async state so stale records stopped reaching users.',
     ],
     links: [{ label: 'vivekahealth.com', href: 'https://www.vivekahealth.com/' }],
-    diagram: 'split',
     room: {
       tone: 'yellow',
       sentence: 'I helped replace one shared release train with modules each squad could ship on its own.',
@@ -113,7 +111,6 @@ export const caseStudies: CaseStudy[] = [
       { label: 'proponent.com', href: 'https://www.proponent.com/' },
       { label: 'javra.com', href: 'https://javra.com/' },
     ],
-    diagram: 'extract',
     room: {
       tone: 'blue',
       sentence: 'I built the interface for a machine-learning system that turns emails into structured quotes.',

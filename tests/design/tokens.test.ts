@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
+import { OG_COLOURS } from '@/lib/ogCard'
 const css = readFileSync('src/styles/tokens.css', 'utf8')
 
 const PALETTE = {
@@ -29,6 +30,12 @@ describe('design tokens', () => {
       [paper, PALETTE['airmail-blue']], [paper, PALETTE['table-green']],
       [PALETTE['airmail-blue'], studio],
     ]) expect(contrast(text, ground)).toBeGreaterThanOrEqual(4.5)
+  })
+  it('draws share images in the same colours', () => {
+    const names = { yellow: 'rail-yellow', blue: 'airmail-blue', green: 'table-green' } as Record<string, string>
+    for (const [name, hex] of Object.entries(OG_COLOURS)) {
+      expect(hex.toUpperCase()).toBe(PALETTE[(names[name] ?? name) as keyof typeof PALETTE])
+    }
   })
   it('defines the full fluid type scale', () => {
     for (const s of [12,14,16,18,22,28,40,64,104,160]) expect(css).toContain(`--fs-${s}:`)

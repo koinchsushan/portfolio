@@ -42,13 +42,13 @@ export default async function Work({
   if (!caseStudy) notFound()
 
   const index = caseStudies.findIndex((cs) => cs.slug === slug)
-  const previous = index > 0 ? caseStudies[index - 1] : undefined
-  const next = index < caseStudies.length - 1 ? caseStudies[index + 1] : undefined
+  // The last study leads back round to the first.
+  const next = caseStudies[(index + 1) % caseStudies.length]
 
   return (
     <>
       <JsonLd data={caseStudyJsonLd(caseStudy, caseStudyDescription(caseStudy))} />
-      <CaseStudyPage caseStudy={caseStudy} previous={previous} next={next} />
+      <CaseStudyPage caseStudy={caseStudy} next={next} />
     </>
   )
 }
