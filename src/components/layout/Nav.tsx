@@ -74,7 +74,10 @@ function NavAnchor({
 export function Nav() {
   const pathname = usePathname()
   const isHome = pathname === '/'
-  const [open, setOpen] = useState(false)
+  /** The page the menu was opened on. Leaving that page, by a link or by the
+   *  browser's Back button, closes it. */
+  const [openOn, setOpenOn] = useState<string | null>(null)
+  const open = openOn === pathname
   const [section, setSection] = useState('/')
   const [roomTone, setRoomTone] = useState<NavTone | null>(null)
   const [scrolled, setScrolled] = useState(false)
@@ -144,7 +147,7 @@ export function Nav() {
     const behind = document.querySelectorAll<HTMLElement>('main, footer')
     const root = document.documentElement
     const desktop = window.matchMedia?.(DESKTOP)
-    const close = () => setOpen(false)
+    const close = () => setOpenOn(null)
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
       close()
@@ -155,19 +158,24 @@ export function Nav() {
     sheet.current?.querySelector('a')?.focus({ preventScroll: true })
     document.addEventListener('keydown', onKey)
     desktop?.addEventListener('change', close)
+    window.addEventListener('popstate', close)
     return () => {
       behind.forEach((el) => (el.inert = false))
       root.style.overflow = ''
       document.removeEventListener('keydown', onKey)
       desktop?.removeEventListener('change', close)
+      window.removeEventListener('popstate', close)
     }
   }, [open])
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-40">
+    <header
+      // Smooth scrolling is done by script, which `overflow: hidden` cannot stop.
+      data-lenis-prevent={open || undefined}
+      className="pointer-events-none fixed inset-x-0 top-0 z-40">
       <nav aria-label="Primary">
         <div className="relative z-10 mx-auto flex max-w-[1448px] items-start justify-between px-3 pt-3 sm:px-6">
-          <Link href="/" onClick={() => setOpen(false)} data-compact={scrolled} className="nav-island nav-name press">
+          <Link href="/" onClick={() => setOpenOn(null)} data-compact={scrolled} className="nav-island nav-name press">
             Sushan Sunuwar
           </Link>
 
@@ -208,7 +216,7 @@ export function Nav() {
             type="button"
             aria-expanded={open}
             aria-controls="menu-sheet"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setOpenOn(open ? null : pathname)}
             className="nav-island nav-toggle press lg:hidden"
           >
             <span aria-hidden className="nav-toggle-icon" />
@@ -224,7 +232,7 @@ export function Nav() {
                   <NavAnchor
                     destination={destination}
                     aria-current={destination.href === current ? 'true' : undefined}
-                    onClick={() => setOpen(false)}
+                    onClick={() => setOpenOn(null)}
                   >
                     <span className="menu-label">{destination.label}</span>
                     <Piece piece={destination.piece} size={200} />

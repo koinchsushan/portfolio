@@ -57,7 +57,7 @@ export function HousingChart() {
       </p>
       <details className="mt-3 text-16">
         <summary className="w-fit cursor-pointer underline underline-offset-4">See every year as a table</summary>
-        <div className="mt-3 max-h-72 overflow-auto" tabIndex={0} role="region" aria-label="House price to earnings ratios by year">
+        <div className="mt-3 max-h-72 overflow-auto" data-lenis-prevent tabIndex={0} role="region" aria-label="House price to earnings ratios by year">
           <table className="w-full text-left tabular-nums">
             <thead className="sticky top-0 bg-paper">
               <tr>
