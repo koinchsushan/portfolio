@@ -111,17 +111,29 @@ test.describe('reduced motion renders a complete static composition', () => {
   })
 })
 
+test.describe('share images', () => {
+  for (const route of HTML_ROUTES) {
+    test(`${route} points to a real image`, async ({ page, request }) => {
+      await page.goto(route)
+      const url = new URL((await page.locator('meta[property="og:image"]').first().getAttribute('content'))!)
+      const image = await request.get(url.pathname + url.search)
+      expect(image.status()).toBe(200)
+      expect(image.headers()['content-type']).toBe('image/png')
+    })
+  }
+})
+
 test.describe('layout holds at every width', () => {
-  for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900]]) {
-    test(`nothing overflows sideways at ${width}px`, async ({ page }) => {
+  for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900]]) for (const route of HTML_ROUTES) {
+    test(`${route} fits at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height })
-      await page.goto('/')
+      await page.goto(route)
       await page.waitForLoadState('networkidle')
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
       // Rooms clip their contents, so a title that is too long would be cut
       // off rather than widen the page. Measure the words themselves.
       const cut = await page.evaluate(() =>
-        [...document.querySelectorAll('.hero-line, .room-title, .email-link')]
+        [...document.querySelectorAll('.hero-line, .email-link, .stretch-button, h1:not(.hero-headline), h2:not(.sr-only), h3')]
           .filter((node) => {
             const range = document.createRange()
             range.selectNodeContents(node)

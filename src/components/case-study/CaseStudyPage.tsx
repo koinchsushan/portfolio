@@ -1,164 +1,106 @@
+import Link from 'next/link'
+import type { CSSProperties, ReactNode } from 'react'
 import type { CaseStudy } from '@/content'
 import { ExternalLink } from '@/components/primitives/ExternalLink'
-import { ActionLink } from '@/components/primitives/ActionLink'
-import { Metric } from '@/components/primitives/Metric'
-import { Diagram } from '@/components/graphics/Diagram'
-import { DIAGRAM_CAPTION } from '@/components/graphics/geometry'
+import { projectScenes } from '@/components/scenes/projectScenes'
 
-interface CaseStudyPageProps {
-  caseStudy: CaseStudy
-  previous?: CaseStudy
-  next?: CaseStudy
+function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="grid grid-cols-1 gap-x-14 gap-y-5 lg:grid-cols-12">
+      <h2 id={id} className="font-display text-28 leading-tight sm:text-40 lg:col-span-4">
+        {title}
+      </h2>
+      <div className="flex max-w-[62ch] flex-col gap-5 text-18 leading-relaxed lg:col-span-8">{children}</div>
+    </section>
+  )
 }
 
-// `caseStudy.dates` is the visible structural marker for this case study
-// (a deliberate design decision) , `caseStudy.index` is ordering metadata
-// only and is never rendered.
-// DIAGRAM_CAPTION is the single source of truth in src/components/graphics/geometry.ts,
-// read here for the visible <figcaption> and by the diagram itself for its <desc>.
-
-export function CaseStudyPage({ caseStudy, previous, next }: CaseStudyPageProps) {
+/**
+ * A case study: the project's room and its scene first, then the story in
+ * three short parts, then everything else that shipped. The foot of the page
+ * is the door to the next room, in the next room's colour.
+ */
+export function CaseStudyPage({ caseStudy, next }: { caseStudy: CaseStudy; next: CaseStudy }) {
+  const { room } = caseStudy
   return (
-    <article aria-labelledby="case-study-heading">
-      <header className="border-b border-grid pt-16 pb-16 sm:pt-20 sm:pb-20">
-        <div className="mx-auto max-w-[1400px] px-6">
-          <p className="font-mono text-14 text-label">{caseStudy.employer}</p>
-          <h1
-            id="case-study-heading"
-            className="font-display mt-3 text-64 leading-[0.95] tracking-[-0.03em] text-bone text-balance sm:text-104"
-          >
-            {caseStudy.client}
-          </h1>
-          <p className="mt-5 max-w-[46ch] text-18 leading-relaxed text-label">
-            {caseStudy.role} · {caseStudy.dates}
-          </p>
-          <ul aria-label="Technologies used" className="mt-8 flex flex-wrap gap-2">
-            {caseStudy.stack.map((tech) => (
-              <li
-                key={tech}
-                className="rounded-[var(--radius)] border border-grid px-2.5 py-1 font-mono text-12 text-label"
-              >
-                {tech}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-[1400px] px-6">
-        <section aria-labelledby="situation-heading" className="grid grid-cols-1 gap-8 border-b border-grid py-16 lg:grid-cols-12 lg:gap-6">
-          <h2 id="situation-heading" className="font-subhead text-22 tracking-[-0.01em] text-bone lg:col-span-3">
-            <span aria-hidden className="mr-2 inline-block size-2 bg-label align-middle" />
-            Situation
-          </h2>
-          <div className="flex flex-col gap-5 border-l-2 border-label/40 pl-6 lg:col-span-8 lg:col-start-5">
-            {caseStudy.situation.map((paragraph) => (
-              <p key={paragraph} className="max-w-[68ch] text-18 leading-relaxed text-label">
-                {paragraph}
+    <>
+      <article aria-labelledby="case-study-heading">
+        <header className={`room-${room.tone} -mt-16 rounded-b-[2.5rem] pb-16 pt-32 sm:pt-36`}>
+          <div className="room-inner mx-auto max-w-[1400px] px-6">
+            <h1
+              id="case-study-heading"
+              className="room-title"
+              style={{ '--letters': caseStudy.client.length } as CSSProperties}
+            >
+              {caseStudy.client}
+            </h1>
+            <div className="mt-8 grid grid-cols-1 gap-x-14 gap-y-6 lg:grid-cols-12">
+              <p className="max-w-[34ch] text-22 leading-snug sm:text-28 lg:col-span-7">{room.sentence}</p>
+              <p className="text-16 leading-relaxed lg:col-span-5">
+                {caseStudy.role}
+                {caseStudy.employer !== caseStudy.client && ` at ${caseStudy.employer}`}
+                <br />
+                {caseStudy.dates}
+                <br />
+                Built with {caseStudy.stack.join(', ')}
               </p>
-            ))}
+            </div>
+            <div className="mx-auto mt-10 max-w-[980px] lg:pt-16">{projectScenes[caseStudy.slug]}</div>
           </div>
-        </section>
+        </header>
 
-        <section aria-labelledby="constraint-heading" className="border-b border-grid py-16">
-          <div className="rounded-[1.75rem] bg-panel py-6 pl-6 pr-6 sm:pl-10 sm:pr-10">
-            <h2 id="constraint-heading" className="font-mono text-14 text-label">
-              Constraint
-            </h2>
-            <p data-testid="constraint" className="mt-3 max-w-[60ch] text-22 leading-snug text-bone">
+        <div className="mx-auto flex max-w-[1400px] flex-col gap-20 px-6 py-20 sm:gap-28 sm:py-28">
+          <Part id="problem" title="The problem">
+            {caseStudy.situation.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <p data-testid="constraint" className="font-bold">
               {caseStudy.constraint}
             </p>
-          </div>
-        </section>
+          </Part>
 
-        <section aria-labelledby="decision-heading" className="grid grid-cols-1 gap-8 border-b border-grid py-16 lg:grid-cols-12 lg:gap-6">
-          <h2 id="decision-heading" className="font-subhead text-22 tracking-[-0.01em] text-bone lg:col-span-3">
-            <span
-              aria-hidden
-              className="mr-2 inline-block size-2 align-middle"
-              style={{ background: 'linear-gradient(90deg, var(--color-label), var(--color-signal))' }}
-            />
-            Decision
-          </h2>
-          <div className="flex flex-col gap-8 lg:col-span-8 lg:col-start-5">
-            <div className="flex flex-col gap-5">
-              {caseStudy.decision.map((paragraph) => (
-                <p key={paragraph} className="max-w-[68ch] text-18 leading-relaxed text-label">
-                  {paragraph}
-                </p>
+          <Part id="decision" title="What I built">
+            {caseStudy.decision.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </Part>
+
+          <Part id="result" title="What changed">
+            <dl className="flex flex-col gap-x-14 gap-y-8 sm:flex-row sm:flex-wrap">
+              {caseStudy.outcomes.map((metric) => (
+                <div key={metric.value} data-testid="outcome-metric" className="max-w-[26ch]">
+                  <dt className="font-display text-64 leading-none">{metric.value}</dt>
+                  <dd className="mt-2">{metric.label}</dd>
+                </div>
               ))}
-            </div>
-            <figure data-diagram={caseStudy.diagram} className="border border-grid bg-panel p-6 sm:p-8">
-              <Diagram id={caseStudy.diagram} className="w-full" />
-              <figcaption className="mt-4 max-w-[60ch] font-mono text-12 text-label">
-                {DIAGRAM_CAPTION[caseStudy.diagram]}
-              </figcaption>
-            </figure>
-          </div>
-        </section>
+            </dl>
+          </Part>
 
-        <section aria-labelledby="outcome-heading" className="border-b border-grid py-16">
-          <h2 id="outcome-heading" className="font-subhead text-22 tracking-[-0.01em] text-bone">
-            <span aria-hidden className="mr-2 inline-block size-2 bg-signal align-middle" />
-            Outcome
-          </h2>
-          <dl className="mt-10 grid grid-cols-1 gap-y-10 sm:grid-cols-3 sm:gap-x-10">
-            {caseStudy.outcomes.map((metric, i) => (
-              <div key={metric.value} data-testid="outcome-metric" className={i > 0 ? 'sm:border-l sm:border-grid sm:pl-10' : ''}>
-                <dt>
-                  <Metric value={metric.value} />
-                </dt>
-                <dd className="mt-3 max-w-[26ch] text-14 leading-snug text-label">{metric.label}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <section aria-labelledby="also-heading" className="border-b border-grid py-16">
-          <h2 id="also-heading" className="font-subhead text-22 tracking-[-0.01em] text-bone">
-            Also shipped
-          </h2>
-          <ul className="mt-6 flex max-w-[68ch] list-disc flex-col gap-3 pl-5 text-16 leading-relaxed text-label">
-            {caseStudy.also.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
-
-        {caseStudy.links.length > 0 && (
-          <section aria-labelledby="links-heading" className="border-b border-grid py-16">
-            <h2 id="links-heading" className="font-subhead text-22 tracking-[-0.01em] text-bone">
-              Related Links
-            </h2>
-            <ul className="mt-6 flex flex-wrap gap-x-10 gap-y-3 font-mono text-14">
+          <Part id="also" title="Also shipped">
+            <ul className="flex list-disc flex-col gap-3 pl-5">
+              {caseStudy.also.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <ul aria-label="Related links" className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
               {caseStudy.links.map((link) => (
                 <li key={link.href}>
-                  <ExternalLink href={link.href} className="text-label">
-                    {link.label}
-                  </ExternalLink>
+                  <ExternalLink href={link.href}>{link.label}</ExternalLink>
                 </li>
               ))}
             </ul>
-          </section>
-        )}
+          </Part>
+        </div>
+      </article>
 
-        <nav aria-label="More work" className="flex flex-col gap-4 py-16 sm:flex-row sm:justify-between">
-          <ul className="contents">
-            {previous && (
-              <li>
-                <ActionLink href={`/work/${previous.slug}`} variant="quiet" datum>
-                  Previous: {previous.client}
-                </ActionLink>
-              </li>
-            )}
-            {next && (
-              <li>
-                <ActionLink href={`/work/${next.slug}`} datum>Next: {next.client}</ActionLink>
-              </li>
-            )}
-          </ul>
-        </nav>
-      </div>
-    </article>
+      <nav aria-label="Next project" className={`room-${next.room.tone} rounded-t-[2.5rem]`}>
+        <Link href={`/work/${next.slug}`} className="next-room room-inner mx-auto block max-w-[1400px] px-6 py-16 sm:py-24">
+          <span className="text-22">Next project</span>
+          <span className="room-title mt-4 block" style={{ '--letters': next.client.length } as CSSProperties}>
+            {next.client}
+          </span>
+        </Link>
+      </nav>
+    </>
   )
 }

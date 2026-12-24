@@ -1,15 +1,6 @@
-import type { ReactNode } from 'react'
 import { caseStudies } from '@/content'
-import { QuoteMachine } from '@/components/scenes/quote/QuoteMachine'
-import { TrainYard } from '@/components/scenes/train/TrainYard'
-import { VoiceGate } from '@/components/scenes/voice/VoiceGate'
+import { projectScenes } from '@/components/scenes/projectScenes'
 import { ProjectRoom } from './ProjectRoom'
-
-const SCENES: Record<string, ReactNode> = {
-  foundermatcha: <VoiceGate />,
-  'viveka-health': <TrainYard />,
-  proponent: <QuoteMachine />,
-}
 
 /** The three commercial projects, each in its own room. */
 export function Work() {
@@ -28,7 +19,7 @@ export function Work() {
           {...room}
           link={{ href: `/work/${slug}`, label: 'How it was built' }}
         >
-          {SCENES[slug]}
+          {projectScenes[slug]}
         </ProjectRoom>
       ))}
     </section>

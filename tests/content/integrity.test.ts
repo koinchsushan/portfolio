@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { icons } from '@/components/scenes/skills/icons'
+import { cheapestAt, MAX_COST_RATIO, spikeModels } from '@/content/flightCosts'
+import { housingRatios } from '@/content/housingRatios'
 import { journey } from '@/content/journey'
 import { skillBlocks } from '@/content/skillBlocks'
 import { GROUP_COLOURS } from '@/lib/scenes/skillColours'
@@ -42,9 +44,10 @@ describe('case studies', () => {
     }
   })
 
-  it('uses only the three defined diagram ids', () => {
-    for (const cs of caseStudies) {
-      expect(['converge', 'split', 'extract']).toContain(cs.diagram)
+  it('tells each story in 250 words or fewer', () => {
+    for (const { situation, constraint, decision, outcomes } of caseStudies) {
+      const story = [...situation, constraint, ...decision, ...outcomes.flatMap((o) => [o.value, o.label])].join(' ')
+      expect(story.split(/\s+/).length).toBeLessThanOrEqual(250)
     }
   })
 
@@ -135,5 +138,26 @@ describe('journey', () => {
     const years = journey.map((stop) => Number(stop.year))
     expect(years).toEqual([...years].sort())
     for (const stop of journey) expect(stop.dates.split(' - ')[0]).toContain(stop.year)
+  })
+})
+
+describe('study data', () => {
+  it('has an unbroken run of years that supports the figures quoted in text', () => {
+    expect(housingRatios.map((r) => r.year)).toEqual(Array.from({ length: 28 }, (_, i) => 1997 + i))
+    expect(housingRatios[0].ratios[0].toFixed(1)).toBe('3.5')
+    expect(housingRatios.at(-1)!.ratios[0].toFixed(1)).toBe('7.7')
+    expect(research[1].blurb).toContain('In England')
+  })
+
+  it('switches model at exactly the cost ratios the study reports', () => {
+    const cheapest = Array.from({ length: MAX_COST_RATIO }, (_, i) => cheapestAt(i + 1).name)
+    const switches = cheapest.flatMap((name, i) => (i > 0 && name !== cheapest[i - 1] ? [i + 1] : []))
+    expect(switches).toEqual([5, 28])
+    expect([cheapest[0], cheapest[4], cheapest[27]]).toEqual(spikeModels.map((m) => m.name))
+  })
+
+  it('agrees with the three false alarms in four warnings quoted in text', () => {
+    const { caught, falseAlarms } = spikeModels[1]
+    expect(falseAlarms / (caught + falseAlarms)).toBeCloseTo(0.75, 1)
   })
 })

@@ -118,39 +118,6 @@ body {
   color: var(--ink);
 }
 
-/* The site's one text-motion idea: type resolves out of a soft blur exactly
-   like the lattice and the shader resolve noise into signal everywhere
-   else on the page. Applied only to hero lines and section headings
-   (`useRevealText`, `src/lib/useRevealText.ts`), never blanket motion.
-
-   The base class alone (no `reveal-pending`) renders completely plain,
-   opacity 1, no filter , this is the permanent server-rendered and
-   no-JS state. `reveal-pending` is only ever added by that hook, and only
-   once it has confirmed motion is welcome, so the transition below is
-   never what makes this text visible or readable, only ever what makes it
-   arrive. */
-.reveal-text {
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal-text.reveal-pending {
-  /* Not 0: the hero h1 is the LCP element, and text that never paints until
-     a transition runs both delays LCP and risks being invisible if that
-     transition is throttled. A floor keeps it legible in every frame. */
-  opacity: 0.55;
-  filter: blur(6px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal-text {
-    transition: none;
-  }
-  .reveal-text.reveal-pending {
-    opacity: 1;
-    filter: none;
-  }
-}
-
 /* ---------------------------------------------------------------------------
    Micro-interaction vocabulary. Three verbs, one easing (tokens.css), and
    nothing that moves without saying something:
@@ -272,44 +239,30 @@ a[aria-current='true'] > .link-datum::after {
    jump is instant and never crosses Work at all. Next 16 no longer overrides
    this during navigation either, so it cannot sneak back in there. */
 
-/* Route transitions (SIGNATURE 3's connective tissue). `RouteTransition`
-   only ever calls `document.startViewTransition` where the API exists and
-   motion is welcome, so these rules have nothing to disable elsewhere,
-   they simply never get a transition to attach to. The reveal itself is a
-   plain, guaranteed-safe clip-path wipe; the grain layered on top of it is
-   a procedural feTurbulence mask, the same "measured field, not a photo"
-   idea as the hero shader's curl noise, done here in CSS instead of GLSL
-   so a route change stays cheap on every capability tier. If the mask
-   fails to parse in some engine, `mask-image` simply has no effect and the
-   wipe still plays correctly without it, texture is never load-bearing.
-*/
-:root {
-  --route-wipe-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0.35'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+/* ROUTE CHANGES. The old page lifts away to show the colour of the room being
+   entered, and the new page rises over it. */
+::view-transition {
+  background: var(--arriving, var(--studio));
 }
-
 ::view-transition-old(root) {
-  animation: route-wipe-out 200ms ease-in both;
+  animation: room-leave 420ms cubic-bezier(0.7, 0, 0.84, 0) both;
 }
-
 ::view-transition-new(root) {
-  animation: route-wipe-in 460ms cubic-bezier(0.4, 0, 0.2, 1) both;
-  mask-image: var(--route-wipe-grain);
-  mask-size: 180px 180px;
-  mask-repeat: repeat;
+  animation: room-enter 620ms var(--ease-resolve) 320ms both;
 }
-
-@keyframes route-wipe-out {
+@keyframes room-leave {
   to {
-    opacity: 0;
+    clip-path: inset(0 0 100% 0 round 0 0 2.5rem 2.5rem);
   }
 }
-
-@keyframes route-wipe-in {
+@keyframes room-enter {
   from {
-    clip-path: inset(0 0 0 100%);
+    clip-path: inset(100% 0 0 0 round 2.5rem 2.5rem 0 0);
+    translate: 0 8vh;
   }
   to {
-    clip-path: inset(0 0 0 0%);
+    clip-path: inset(0 0 0 0 round 0);
+    translate: 0 0;
   }
 }
 
@@ -332,7 +285,8 @@ a[aria-current='true'] > .link-datum::after {
   font-family: var(--font-anybody);
   font-weight: 650;
   justify-items: center;
-  white-space: nowrap;
+  text-align: center;
+  max-width: 100%;
 }
 .stretch-link > span:first-child,
 .stretch-link::before {
@@ -346,6 +300,12 @@ a[aria-current='true'] > .link-datum::after {
 .stretch-link > span:first-child {
   font-variation-settings: 'wdth' 92;
   transition: font-variation-settings 320ms var(--ease-resolve);
+}
+/* Long labels may wrap on a small phone, and nowhere else. */
+@media (min-width: 480px) {
+  .stretch-link {
+    white-space: nowrap;
+  }
 }
 /* Touch screens have nothing to hover, so labels there keep their compact
    size and buttons fit side by side. */
@@ -634,6 +594,72 @@ a[aria-current='true'] > .link-datum::after {
 }
 @media (prefers-reduced-motion: reduce) {
   .email-link {
+    transition: none;
+  }
+}
+
+/* SLIDER. One look in every browser, with a thumb big enough for a finger. */
+.slider {
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  background: linear-gradient(var(--grid), var(--grid)) center / 100% 6px no-repeat;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--signal);
+  border: 4px solid var(--paper);
+  box-shadow: 0 4px 12px -3px color-mix(in srgb, var(--ink) 55%, transparent);
+  transition: scale 200ms var(--ease-resolve);
+}
+.slider::-moz-range-thumb {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--signal);
+  border: 4px solid var(--paper);
+}
+.slider:active::-webkit-slider-thumb {
+  scale: 1.15;
+}
+
+/* A stack of blocks, one per year of pay, cut off at the exact ratio. */
+.pay-column {
+  position: absolute;
+  inset-inline: 12%;
+  bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: repeating-linear-gradient(
+    to top,
+    var(--airmail-blue) 0 calc(100cqh / 13 - 2px),
+    var(--paper) calc(100cqh / 13 - 2px) calc(100cqh / 13)
+  );
+  transition: height 500ms var(--ease-resolve);
+}
+
+/* The door to the next project: its title opens as you reach for it. */
+.next-room .room-title {
+  animation: none;
+  font-variation-settings: 'wdth' 70;
+  transition: font-variation-settings 700ms var(--ease-resolve);
+}
+@media (hover: hover) and (pointer: fine) {
+  .next-room:hover .room-title {
+    font-variation-settings: 'wdth' var(--open);
+  }
+}
+.next-room:focus-visible .room-title {
+  font-variation-settings: 'wdth' var(--open);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pay-column,
+  .next-room .room-title,
+  .slider::-webkit-slider-thumb {
     transition: none;
   }
 }
