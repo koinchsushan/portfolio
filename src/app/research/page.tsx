@@ -19,9 +19,9 @@ export const metadata: Metadata = {
 
 /** In the order `research` lists them: each study's colour, and its exhibit. */
 const EXHIBITS: { tone: RoomTone; exhibit: ReactNode }[] = [
-  { tone: 'green', exhibit: <CardTable /> },
+  { tone: 'blue', exhibit: <CardTable /> },
   { tone: 'yellow', exhibit: <HousingChart /> },
-  { tone: 'blue', exhibit: <CostChart /> },
+  { tone: 'green', exhibit: <CostChart /> },
 ]
 
 export default function ResearchPage() {

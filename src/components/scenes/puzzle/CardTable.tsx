@@ -94,7 +94,7 @@ export function CardTable() {
                 <span
                   key={i}
                   className="aspect-square rounded-[4px]"
-                  style={{ background: `color-mix(in srgb, var(--rail-yellow) ${Math.round((n / PEAK) * 100)}%, var(--table-green))` }}
+                  style={{ background: `color-mix(in srgb, var(--rail-yellow) ${Math.round((n / PEAK) * 100)}%, var(--airmail-blue))` }}
                 />
               ))}
             </div>

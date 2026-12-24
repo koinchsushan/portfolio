@@ -6,6 +6,7 @@ const css = readFileSync('src/styles/tokens.css', 'utf8')
 const PALETTE = {
   studio: '#E3E6EB', ink: '#15171C', paper: '#F4F6F9', coral: '#FF6B5E',
   'rail-yellow': '#FFC62B', 'airmail-blue': '#2450E6', 'table-green': '#0F6B4B',
+  matcha: '#79AB48', teal: '#4FC4CE', night: '#121C0C', lime: '#96EA63',
 }
 
 function luminance(hex: string) {
@@ -20,7 +21,7 @@ function contrast(a: string, b: string) {
 }
 
 describe('design tokens', () => {
-  it('defines the seven palette tokens with the exact spec values', () => {
+  it('defines the palette tokens with the exact spec values', () => {
     for (const [n, hex] of Object.entries(PALETTE)) expect(css).toMatch(new RegExp(`--${n}:\\s*${hex}`, 'i'))
   })
   it('keeps every text and background pair at WCAG AA', () => {
@@ -29,6 +30,8 @@ describe('design tokens', () => {
       [ink, studio], [ink, coral], [ink, PALETTE['rail-yellow']],
       [paper, PALETTE['airmail-blue']], [paper, PALETTE['table-green']],
       [PALETTE['airmail-blue'], studio],
+      [ink, PALETTE.matcha], [ink, PALETTE.teal], [paper, PALETTE.night],
+      [PALETTE.lime, PALETTE.night],
     ]) expect(contrast(text, ground)).toBeGreaterThanOrEqual(4.5)
   })
   it('draws share images in the same colours', () => {

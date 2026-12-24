@@ -65,20 +65,20 @@ function Workshop({
     const c = palette
     const body = merge([
       part(box(3.5, 2.7, 1.7, 0.3), c.paper, 0, 0, 0.85),
-      part(box(3.72, 0.34, 1.86, 0.16), c.coral, 0, -1.28, 0.85),
+      part(box(3.72, 0.34, 1.86, 0.16), c.lime, 0, -1.28, 0.85),
       // Hopper: a flared mouth around a dark slot.
-      part(box(3.3, 0.5, 1.5, 0.2), c.coral, 0, 1.5, 0.85),
+      part(box(3.3, 0.5, 1.5, 0.2), c.lime, 0, 1.5, 0.85),
       part(box(2.7, 0.06, 0.9, 0.03), c.ink, 0, 1.75, 0.85),
       // Window onto the rollers.
       part(box(2.3, 1.15, 0.08, 0.04), c.ink, -0.3, 0.25, 1.7),
       // Two dials, a lamp holder and an outlet.
       part(disc(0.31, 0.08), c.ink, 1.28, -0.46, 1.7),
-      part(disc(0.17, 0.12), c.yellow, 1.28, 0.7, 1.74),
-      part(disc(0.17, 0.12), c.coral, 1.28, 0.24, 1.74),
+      part(disc(0.17, 0.12), c.paper, 1.28, 0.7, 1.74),
+      part(disc(0.17, 0.12), c.lime, 1.28, 0.24, 1.74),
       part(box(2.3, 0.24, 0.1, 0.05), c.ink, -0.3, -0.75, 1.68),
     ])
-    const spokes = [0, 1, 2, 3].map((i) => part(box(0.2, 1.0, 0.16, 0.06).rotateZ((i * Math.PI) / 4), c.yellow))
-    const gear = merge([...spokes, part(disc(0.38, 0.2), c.yellow), part(disc(0.13, 0.26), c.ink)])
+    const spokes = [0, 1, 2, 3].map((i) => part(box(0.2, 1.0, 0.16, 0.06).rotateZ((i * Math.PI) / 4), c.lime))
+    const gear = merge([...spokes, part(disc(0.38, 0.2), c.lime), part(disc(0.13, 0.26), c.ink)])
     const lamp = disc(0.26, 0.26)
     const tick = merge([
       part(disc(0.42, 0.12), c.green),
@@ -329,7 +329,7 @@ function Workshop({
           <meshStandardMaterial
             ref={lampMaterial}
             color={palette.studio}
-            emissive={palette.yellow}
+            emissive={palette.lime}
             emissiveIntensity={0}
             roughness={0.35}
           />
@@ -387,7 +387,7 @@ function Workshop({
           visible={false}
         >
           <mesh geometry={art.chip} castShadow>
-            <meshStandardMaterial color={palette.yellow} roughness={0.6} />
+            <meshStandardMaterial color={palette.lime} roughness={0.6} />
           </mesh>
           <mesh position={[0, 0, 0.047]}>
             <planeGeometry args={[CHIP[0] - 0.1, CHIP[1] - 0.06]} />

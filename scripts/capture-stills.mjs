@@ -78,7 +78,7 @@ async function skills() {
 await Promise.all([hero(), room('foundermatcha', 'voice', /Send "Loved your pitch/, 'Delivered:')])
 await Promise.all([
   room('viveka-health', 'train', 'Pull the lever', 'on their own tracks', 5200),
-  room('proponent', 'quote', /Feed in "RE: RE/, 'Quote ready: part ZX-4410'),
+  room('proponent', 'quote', /Feed in "bits needed/, 'Quote ready: part ZX-4410'),
 ])
 await Promise.all([room('research', 'puzzle', 'Show me an answer', 'Solved.'), skills()])
 

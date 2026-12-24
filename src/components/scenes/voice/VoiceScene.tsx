@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useThree } from '@react-three/fiber'
 import {
+  Color,
   Group,
   IcosahedronGeometry,
   MathUtils,
@@ -64,27 +65,27 @@ function Stage({
     const stand = merge([
       part(box(1.9, 0.34, 1.5, 0.16), c.ink, 0, -1.22, 0.8),
       part(box(1.3, 0.2, 1.1, 0.1), c.paper, 0, -0.98, 0.8),
-      part(disc(0.07, 0.06), c.yellow, 0.7, -1.22, 1.56),
+      part(disc(0.07, 0.06), c.matcha, 0.7, -1.22, 1.56),
     ])
     const frame = merge([
       part(box(1.34, 4.3, 0.16, 0.08), c.ink, 0, 0, 0.08),
       part(box(1.6, 1.3, 1.7, 0.24), c.paper, 0, 1.62, 0.85),
       part(box(1.6, 1.0, 1.7, 0.24), c.paper, 0, -1.55, 0.85),
-      part(box(1.72, 0.16, 1.8, 0.07), c.yellow, 0, 1.0, 0.85),
-      part(box(1.72, 0.16, 1.8, 0.07), c.yellow, 0, -1.08, 0.85),
+      part(box(1.72, 0.16, 1.8, 0.07), c.olive, 0, 1.0, 0.85),
+      part(box(1.72, 0.16, 1.8, 0.07), c.olive, 0, -1.08, 0.85),
     ])
     const shutter = merge(
-      [0, 1, 2, 3, 4].map((i) => part(box(0.34, 0.42, 1.2, 0.05), i % 2 ? c.ink : c.yellow, 0, -0.84 + i * 0.42, 0.85)),
+      [0, 1, 2, 3, 4].map((i) => part(box(0.34, 0.42, 1.2, 0.05), i % 2 ? c.olive : c.paper, 0, -0.84 + i * 0.42, 0.85)),
     )
     const phone = merge([
       part(box(2.36, 4.3, 0.34, 0.3), c.ink, 0, 0, 0.17),
       part(box(2.08, 3.7, 0.04, 0.02), c.studio, 0, 0, 0.35),
       part(box(0.7, 0.1, 0.03, 0.015), c.studio, 0, 2.0, 0.35),
       part(box(1.3, 0.34, 0.05, 0.025), c.paper, -0.28, 1.4, 0.38),
-      part(box(1.1, 0.34, 0.05, 0.025), c.blue, 0.4, 0.94, 0.38),
+      part(box(1.1, 0.34, 0.05, 0.025), c.matcha, 0.4, 0.94, 0.38),
     ])
     const yes = merge([
-      part(disc(0.36, 0.1), c.green),
+      part(disc(0.36, 0.1), c.olive),
       part(box(0.11, 0.23, 0.06, 0.03).rotateZ(0.8), c.paper, -0.11, -0.04, 0.07),
       part(box(0.11, 0.41, 0.06, 0.03).rotateZ(-0.7), c.paper, 0.07, 0.02, 0.07),
     ])
@@ -108,7 +109,9 @@ function Stage({
   // Ripples the orb's surface along its normals. `level` is its voice.
   const wobble = useMemo(() => ({ time: { value: 0 }, level: { value: 0.03 } }), [])
   const orbMaterial = useMemo(() => {
-    const material = new MeshStandardMaterial({ color: c.yellow, roughness: 0.32, emissive: c.yellow, emissiveIntensity: 0.18 })
+    // Whisked matcha: their green, let down with a lot of milk.
+    const milk = new Color(c.matcha).lerp(new Color(c.paper), 0.34)
+    const material = new MeshStandardMaterial({ color: milk, roughness: 0.32, emissive: milk, emissiveIntensity: 0.3 })
     material.onBeforeCompile = (shader) => {
       shader.uniforms.uTime = wobble.time
       shader.uniforms.uLevel = wobble.level
@@ -305,7 +308,7 @@ function Stage({
         </mesh>
         <mesh position={[0, 1.62, 1.72]} rotation-x={Math.PI / 2}>
           <cylinderGeometry args={[0.36, 0.36, 0.08, 28]} />
-          <meshStandardMaterial ref={lamp} color={c.studio} emissive={c.yellow} emissiveIntensity={0} roughness={0.4} />
+          <meshStandardMaterial ref={lamp} color={c.studio} emissive={c.matcha} emissiveIntensity={0} roughness={0.4} />
         </mesh>
         <mesh ref={yes} geometry={art.yes} position={[0, 1.62, 1.8]} scale={0.0001}>
           <meshStandardMaterial vertexColors roughness={0.5} />

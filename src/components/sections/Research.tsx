@@ -16,7 +16,7 @@ export function Research() {
       </h2>
       <ProjectRoom
         slug="research"
-        tone="green"
+        tone="blue"
         title="Card puzzle"
         sentence={flagship.summary ?? flagship.blurb}
         role={role?.title ?? ''}

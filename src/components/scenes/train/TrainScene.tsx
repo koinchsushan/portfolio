@@ -39,15 +39,17 @@ function Yard({
   const art = useMemo(() => {
     const body = fontFamily('--font-body')
     const paints: [ground: string, ink: string][] = [
-      [c.coral, c.ink],
-      [c.paper, c.ink],
-      [c.blue, c.paper],
-      [c.ink, c.paper],
-      [c.green, c.paper],
+      // Mobile app, Eligibility, Claims and Remittance as vivekahealth.com
+      // colours them. Fraud has none there, so it takes the one left over.
+      [c.mobile, c.ink],
+      [c.eligibility, c.ink],
+      [c.claims, c.paper],
+      [c.remittance, c.ink],
+      [c.payments, c.ink],
     ]
     const cars = trainModules.map((name, i) => {
       const [paint, ink] = paints[i]
-      const windows = paint === c.ink ? c.studio : c.ink
+      const windows = c.navy
       return {
         geometry: merge([
           part(box(CAR, 0.84, 0.9, 0.16), paint, 0, 0.08, 0.5),
@@ -62,10 +64,10 @@ function Yard({
         label: labelTexture(name, { width: 512, height: 112, ground: paint, ink, font: `700 $ ${body}`, max: 84 }),
       }
     })
-    const rail = merge([part(box(18, 0.07, 0.14, 0.03), c.ink, 0, 0, 0.5), part(box(18, 0.07, 0.14, 0.03), c.ink, 0, 0, 0.14)])
-    const portal = part(box(4, 12, 1.7, 0.36), c.ink, 0, 0, 0.85)
+    const rail = merge([part(box(18, 0.07, 0.14, 0.03), c.navy, 0, 0, 0.5), part(box(18, 0.07, 0.14, 0.03), c.navy, 0, 0, 0.14)])
+    const portal = part(box(4, 12, 1.7, 0.36), c.navy, 0, 0, 0.85)
     const plate = part(box(0.76, 1.9, 0.08, 0.04), c.studio, 0, 0, 0.04)
-    const handle = merge([part(box(0.15, 1.05, 0.15, 0.07), c.paper, 0, 0.5, 0), part(disc(0.27, 0.36), c.coral, 0, 1.05, 0.02)])
+    const handle = merge([part(box(0.15, 1.05, 0.15, 0.07), c.paper, 0, 0.5, 0), part(disc(0.27, 0.36), c.claims, 0, 1.05, 0.02)])
     const lamp = disc(0.28, 0.12)
     return { cars, rail, portal, plate, handle, lamp }
   }, [c])
@@ -136,8 +138,8 @@ function Yard({
     }
     if (stop.current && go.current) {
       stop.current.emissiveIntensity = coupled ? 0.55 : 0
-      stop.current.color.set(coupled ? c.coral : c.studio)
-      go.current.color.set(coupled ? c.studio : c.green)
+      stop.current.color.set(coupled ? c.claims : c.studio)
+      go.current.color.set(coupled ? c.studio : c.remittance)
       go.current.emissiveIntensity = coupled ? 0 : 0.45
     }
     s.ready = true
@@ -211,10 +213,10 @@ function Yard({
           <meshStandardMaterial vertexColors roughness={0.6} />
         </mesh>
         <mesh geometry={art.lamp} position={[0, 0.42, 0.12]}>
-          <meshStandardMaterial ref={stop} color={c.studio} emissive={c.coral} emissiveIntensity={0} roughness={0.4} />
+          <meshStandardMaterial ref={stop} color={c.studio} emissive={c.claims} emissiveIntensity={0} roughness={0.4} />
         </mesh>
         <mesh geometry={art.lamp} position={[0, -0.42, 0.12]}>
-          <meshStandardMaterial ref={go} color={c.studio} emissive={c.green} emissiveIntensity={0} roughness={0.4} />
+          <meshStandardMaterial ref={go} color={c.studio} emissive={c.remittance} emissiveIntensity={0} roughness={0.4} />
         </mesh>
       </group>
     </group>

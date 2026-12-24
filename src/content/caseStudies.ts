@@ -41,7 +41,7 @@ export const caseStudies: CaseStudy[] = [
       { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.foundermatcha.fm' },
     ],
     room: {
-      tone: 'coral',
+      tone: 'matcha',
       sentence:
         'I build AI onboarding, trust and safety, and billing for a founder-matching app, as one of four engineers.',
       figure: { value: '~4,000', label: 'users' },
@@ -76,7 +76,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     links: [{ label: 'vivekahealth.com', href: 'https://www.vivekahealth.com/' }],
     room: {
-      tone: 'yellow',
+      tone: 'teal',
       sentence: 'I helped replace one shared release train with modules each squad could ship on its own.',
       figure: { value: '450,000+', label: 'users' },
     },
@@ -112,7 +112,7 @@ export const caseStudies: CaseStudy[] = [
       { label: 'javra.com', href: 'https://javra.com/' },
     ],
     room: {
-      tone: 'blue',
+      tone: 'night',
       sentence: 'I built the interface for a machine-learning system that turns emails into structured quotes.',
       figure: { value: '10,000+', label: 'emails a day' },
     },

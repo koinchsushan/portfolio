@@ -13,12 +13,12 @@ export interface SampleEmail {
 export const sampleEmails: SampleEmail[] = [
   {
     from: 'Mo',
-    subject: 'RE: RE: Fwd: asap!!',
+    subject: 'bits needed asap',
     body: 'hi, any chance of 12 off ZX-4410 by Friday? ta',
     fields: { part: 'ZX-4410', quantity: '12', needed: 'Friday' },
   },
   {
-    from: 'Priya',
+    from: 'Ines',
     subject: 'quote pls',
     body: 'Morning! After 40 of the QR-07 seals. No rush, end of March is fine.',
     fields: { part: 'QR-07', quantity: '40', needed: 'end of March' },

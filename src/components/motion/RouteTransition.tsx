@@ -22,14 +22,16 @@ function isNavigablePagePath(pathname: string): boolean {
 
 /** The colour a route opens in, as a CSS variable from tokens.css. */
 const TONE_VARIABLE: Record<RoomTone, string> = {
-  coral: '--coral',
+  matcha: '--matcha',
+  teal: '--teal',
+  night: '--night',
   yellow: '--rail-yellow',
   blue: '--airmail-blue',
   green: '--table-green',
 }
 
 function arrivalColour(pathname: string): string {
-  if (pathname === '/research') return TONE_VARIABLE.green
+  if (pathname === '/research') return TONE_VARIABLE.blue
   const study = caseStudies.find((cs) => pathname === `/work/${cs.slug}`)
   return study ? TONE_VARIABLE[study.room.tone] : '--studio'
 }

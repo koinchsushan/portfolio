@@ -52,7 +52,7 @@ describe('case studies', () => {
   })
 
   it('gives every study a room with one sentence and one figure', () => {
-    expect(caseStudies.map((c) => c.room.tone)).toEqual(['coral', 'yellow', 'blue'])
+    expect(caseStudies.map((c) => c.room.tone)).toEqual(['matcha', 'teal', 'night'])
     for (const cs of caseStudies) {
       expect(cs.room.sentence.match(/\./g)).toHaveLength(1)
       expect(cs.outcomes.some((o) => o.value === cs.room.figure.value)).toBe(true)
