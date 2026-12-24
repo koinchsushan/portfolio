@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { forgetWebGL } from '@/lib/useCapability'
 import { SceneStage, type SceneContext } from '@/components/scenes/SceneStage'
 import { CardTable } from '@/components/scenes/puzzle/CardTable'
 import { SkillsPile } from '@/components/scenes/skills/SkillsPile'
@@ -33,6 +34,7 @@ function device({ reducedMotion }: { reducedMotion: boolean }) {
 beforeEach(() => vi.spyOn(console, 'error').mockImplementation(() => {}))
 afterEach(() => {
   cleanup()
+  forgetWebGL()
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
 })
@@ -96,9 +98,9 @@ describe('room controls with motion off', () => {
     press('Talk to the orb')
     expect(screen.getByTestId('voice-result')).toHaveTextContent(/Orb: Hi!.*You: An app.*Orb: Great/)
     press(/another app/)
-    expect(await screen.findByText(/Stopped at the gate/)).toBeInTheDocument()
+    await waitFor(() => expect(screen.getByTestId('voice-result')).toHaveTextContent(/Stopped at the gate/))
     press(/Loved your pitch/)
-    expect(await screen.findByText(/^Delivered/)).toBeInTheDocument()
+    await waitFor(() => expect(screen.getByTestId('voice-result')).toHaveTextContent(/^Delivered/))
   })
 
   it('only lets a module be held once the train is apart', () => {
@@ -143,5 +145,24 @@ describe('room controls with motion off', () => {
     expect(screen.getByTestId('puzzle-result')).toHaveTextContent(/^Solved/)
     press('See where people put cards')
     expect(screen.getByTestId('puzzle-result')).toHaveTextContent('58% of 5,260 final placements')
+  })
+})
+
+describe('announcements', () => {
+  const announced = () => document.querySelector('[aria-live="polite"]')?.textContent
+
+  it('stays quiet while a scene shows itself off, and speaks once it is used', () => {
+    vi.useFakeTimers()
+    try {
+      device({ reducedMotion: false })
+      render(<TrainYard />)
+      act(() => void vi.advanceTimersByTime(2000))
+      expect(screen.getByTestId('train-result')).toHaveTextContent(/running on their own tracks/)
+      expect(announced()).toBe('')
+      fireEvent.click(screen.getByRole('button', { name: 'Hold Claims' }))
+      expect(announced()).toContain('Claims on hold')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })

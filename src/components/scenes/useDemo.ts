@@ -1,24 +1,27 @@
 'use client'
 
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CapabilityTier } from '@/lib/useCapability'
 
 const DELAY_MS = 1400
 
 /**
  * Plays a scene's short demonstration once, when it is properly in view and
- * the visitor has not used it. Returns a ref for the box to watch, and a function to
- * call on any real use, which cancels the demonstration for good.
+ * the visitor has not used it. Returns a ref for the box to watch, a function to
+ * call on any real use, which cancels the demonstration for good, and whether
+ * that has happened yet.
  */
 export function useDemo(tier: CapabilityTier, demo: () => void) {
   const ref = useRef<HTMLDivElement>(null)
   const used = useRef(false)
+  const [touched, setTouched] = useState(false)
   const latest = useRef(demo)
   useEffect(() => {
     latest.current = demo
   })
   const markUsed = useCallback(() => {
     used.current = true
+    setTouched(true)
   }, [])
 
   useEffect(() => {
@@ -44,5 +47,5 @@ export function useDemo(tier: CapabilityTier, demo: () => void) {
     }
   }, [tier])
 
-  return [ref, markUsed] as const
+  return [ref, markUsed, touched] as const
 }

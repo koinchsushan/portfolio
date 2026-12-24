@@ -59,7 +59,7 @@ async function room(slug, name, button, done, settle = 2500) {
   const canvas = page.locator(`article:has(#room-${slug}) canvas`)
   await canvas.waitFor()
   await page.getByRole('button', { name: button }).click()
-  await page.getByText(done).waitFor()
+  await page.locator('[data-testid$="-result"]', { hasText: done }).waitFor()
   await page.waitForTimeout(settle)
   await shoot(page, name, canvas, [0, 0, 1, 1])
 }
