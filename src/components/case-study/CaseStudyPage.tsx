@@ -25,7 +25,7 @@ export function CaseStudyPage({ caseStudy, next }: { caseStudy: CaseStudy; next:
   return (
     <>
       <article aria-labelledby="case-study-heading">
-        <header className={`room-${room.tone} -mt-16 rounded-b-[2.5rem] pb-16 pt-32 sm:pt-36`}>
+        <header data-tone={room.tone} className={`room-${room.tone} -mt-16 rounded-b-[2.5rem] pb-16 pt-32 sm:pt-36`}>
           <div className="room-inner mx-auto max-w-[1400px] px-6">
             <h1
               id="case-study-heading"
@@ -93,7 +93,7 @@ export function CaseStudyPage({ caseStudy, next }: { caseStudy: CaseStudy; next:
         </div>
       </article>
 
-      <nav aria-label="Next project" className={`room-${next.room.tone} rounded-t-[2.5rem]`}>
+      <nav aria-label="Next project" data-tone={next.room.tone} className={`room-${next.room.tone} rounded-t-[2.5rem]`}>
         <Link href={`/work/${next.slug}`} className="next-room room-inner mx-auto block max-w-[1400px] px-6 py-16 sm:py-24">
           <span className="text-22">Next project</span>
           <span className="room-title mt-4 block" style={{ '--letters': next.client.length } as CSSProperties}>

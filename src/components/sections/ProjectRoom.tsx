@@ -26,7 +26,7 @@ export function ProjectRoom({
 }) {
   const id = `room-${slug}`
   return (
-    <article aria-labelledby={id} className={`room-${tone} relative -mt-10 overflow-hidden rounded-t-[2.5rem] pb-24 pt-16 sm:pt-24`}>
+    <article aria-labelledby={id} data-tone={tone} className={`room-${tone} relative -mt-10 overflow-hidden rounded-t-[2.5rem] pb-24 pt-16 sm:pt-24`}>
       <div className="room-inner mx-auto max-w-[1400px] px-6">
         <h3 id={id} className="room-title" style={{ '--letters': title.length } as CSSProperties}>
           {title}

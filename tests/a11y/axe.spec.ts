@@ -111,6 +111,35 @@ test.describe('reduced motion renders a complete static composition', () => {
   })
 })
 
+test.describe('phone menu', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+
+  test('covers the page, passes axe, and gives focus back on Escape', async ({ page }) => {
+    await page.goto('/')
+    await page.waitForLoadState('networkidle')
+    await page.getByRole('button', { name: 'Menu' }).click()
+    await expect(page.locator('#menu-sheet a').first()).toBeFocused()
+    await expect(page.locator('main')).toHaveJSProperty('inert', true)
+    // Let the bands settle, so colours are measured at rest.
+    await page.waitForTimeout(1500)
+    const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze()
+    expect(results.violations).toEqual([])
+    await page.keyboard.press('Escape')
+    await expect(page.locator('#menu-sheet')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Menu' })).toBeFocused()
+    await expect(page.locator('main')).toHaveJSProperty('inert', false)
+  })
+
+  test('takes you to the section you choose', async ({ page }) => {
+    await page.goto('/')
+    await page.waitForLoadState('networkidle')
+    await page.getByRole('button', { name: 'Menu' }).click()
+    await page.locator('#menu-sheet').getByRole('link', { name: 'Skills' }).click()
+    await expect(page.locator('#menu-sheet')).toHaveCount(0)
+    await expect(page.locator('#skills')).toBeInViewport()
+  })
+})
+
 test.describe('share images', () => {
   for (const route of HTML_ROUTES) {
     test(`${route} points to a real image`, async ({ page, request }) => {
