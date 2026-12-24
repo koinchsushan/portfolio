@@ -225,45 +225,6 @@ a[aria-current='true'] > .link-datum::after {
   transform: translateY(1px);
 }
 
-/* RESOLVE. A left to right wipe, driven by `RevealOnView` adding
-   `reveal-pending` exactly as the text reveal does, and carrying the same
-   guarantee: the element renders complete with no class at all, so it is
-   whole on the server, without JavaScript, and under reduced motion. */
-.reveal-wipe {
-  /* The resting state is an inset, not `none`: `none` and an inset shape do
-     not interpolate, so the transition ran as a discrete jump and the wipe
-     was never actually drawn (measured: clip-path went straight from
-     inset(0 100%) to none on the first frame). The 6px of negative slack
-     keeps the resting clip outside the box entirely, so nothing that
-     overflows it by a pixel (a marker sitting on the axis's last tick, a
-     focus ring) is trimmed for the rest of the page's life. */
-  clip-path: inset(-6px);
-  transition: clip-path var(--dur-resolve) var(--ease-draw);
-}
-
-.reveal-wipe.reveal-pending {
-  clip-path: inset(-6px 100% -6px -6px);
-}
-
-/* COUNT. While a figure is counting, the real value stays in the DOM as text
-   and is hidden exactly the way `sr-only` hides anything, and the running
-   count is painted as generated content instead. Nothing a screen reader or
-   a test reads is ever a frame of the animation, and the moment the class
-   comes off, what is on screen is the source string itself. The class is
-   only ever added by `CountUpMetric`, and only when motion is welcome. */
-.count-up.is-counting > span {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  white-space: nowrap;
-  clip-path: inset(50%);
-}
-
-.count-up.is-counting::after {
-  content: var(--count, '');
-}
-
 /* The mobile menu's items arrive in reading order once the panel is open.
    Opacity and transform only: the panel itself is laid out instantly, so
    nothing below it moves while this plays. */
@@ -286,26 +247,11 @@ a[aria-current='true'] > .link-datum::after {
 @media (prefers-reduced-motion: reduce) {
   .link-datum::after,
   .stretch-link > span:first-child,
-  .press,
-  .reveal-wipe {
+  .press {
     transition: none;
-  }
-  .reveal-wipe.reveal-pending {
-    clip-path: inset(-6px);
   }
   .disclose-item {
     animation: none;
-  }
-  /* Belt to `CountUpMetric`'s own reduced-motion check: even if the class
-     were ever added, the figure itself stays visible and no count paints. */
-  .count-up.is-counting > span {
-    position: static;
-    width: auto;
-    height: auto;
-    clip-path: none;
-  }
-  .count-up.is-counting::after {
-    content: none;
   }
 }
 
@@ -523,5 +469,171 @@ a[aria-current='true'] > .link-datum::after {
 @media (prefers-reduced-motion: reduce) {
   .scene-poster {
     display: block;
+  }
+}
+
+/* TIMELINE. Strips share one row and trade width, so opening one reads as the
+   others making room. On phones they stack, and trade height instead. */
+.tone-paper { --fill: var(--paper); --on: var(--ink); }
+.tone-ink { --fill: var(--ink); --on: var(--paper); }
+.tone-coral { --fill: var(--coral); --on: var(--ink); }
+.tone-yellow { --fill: var(--rail-yellow); --on: var(--ink); }
+.tone-blue { --fill: var(--airmail-blue); --on: var(--paper); }
+.tone-green { --fill: var(--table-green); --on: var(--paper); }
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.timeline-strip {
+  border-radius: 1.5rem;
+  background: var(--fill);
+  color: var(--on);
+  overflow: hidden;
+}
+.timeline-strip button {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  text-align: left;
+  grid-template-columns: 4.6rem 1fr;
+  grid-template-rows: auto 0fr;
+  align-items: baseline;
+  padding: 1.1rem 1.35rem;
+  transition: grid-template-rows 520ms var(--ease-resolve);
+}
+.timeline-strip[data-open='true'] button {
+  grid-template-rows: auto 1fr;
+}
+.timeline-strip button:focus-visible {
+  outline-color: var(--on);
+  outline-offset: -6px;
+  border-radius: 1.5rem;
+}
+.timeline-year {
+  font-family: var(--font-anybody);
+  font-weight: 800;
+  font-size: var(--fs-22);
+}
+.timeline-place {
+  font-family: var(--font-anybody);
+  font-weight: 700;
+  font-size: var(--fs-18);
+}
+.timeline-detail {
+  grid-column: 2;
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  line-height: 1.5;
+  transition: opacity 260ms ease-out, visibility 0s 260ms;
+}
+.timeline-strip[data-open='true'] .timeline-detail {
+  visibility: visible;
+  opacity: 1;
+  padding-top: 0.6rem;
+  transition: opacity 420ms ease-out 140ms, visibility 0s;
+}
+@media (min-width: 1024px) {
+  .timeline {
+    flex-direction: row;
+    height: 24rem;
+  }
+  .timeline-strip {
+    flex: 1 1 0;
+    min-width: 0;
+    transition: flex-grow 620ms var(--ease-resolve);
+  }
+  .timeline-strip[data-open='true'] {
+    flex-grow: 4.2;
+  }
+  .timeline-strip button,
+  .timeline-strip[data-open='true'] button {
+    position: relative;
+    display: block;
+    padding: 1.5rem;
+  }
+  .timeline-year {
+    position: absolute;
+    left: 1.4rem;
+    top: 1.4rem;
+    font-size: var(--fs-28);
+    font-variation-settings: 'wdth' 80;
+    transition: font-variation-settings 620ms var(--ease-resolve);
+  }
+  .timeline-strip[data-open='true'] .timeline-year {
+    font-variation-settings: 'wdth' 150;
+  }
+  .timeline-place {
+    position: absolute;
+    left: 1.4rem;
+    bottom: 1.5rem;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    white-space: nowrap;
+    font-size: var(--fs-22);
+  }
+  .timeline-detail,
+  .timeline-strip[data-open='true'] .timeline-detail {
+    position: absolute;
+    left: 5rem;
+    bottom: 1.5rem;
+    /* Fixed, so words never re-wrap while the strip is still opening. */
+    width: 17rem;
+    padding: 0;
+    font-size: var(--fs-18);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-strip,
+  .timeline-strip * {
+    transition: none !important;
+  }
+}
+
+/* The portrait leans towards the pointer; its shadow stays on the wall. */
+.tilt-stage {
+  perspective: 1100px;
+}
+.tilt {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 420ms var(--ease-resolve);
+  border-radius: 2rem;
+  box-shadow: 26px 34px 60px -30px color-mix(in srgb, var(--ink) 60%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tilt {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* The closing email, sized like a room title and stretched when reached for. */
+.email-link {
+  font-family: var(--font-anybody);
+  font-weight: 800;
+  display: block;
+  width: fit-content;
+  font-size: min(100cqw / (var(--letters) * 0.5), 5.6rem);
+  font-variation-settings: 'wdth' 74;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.16em;
+  transition: font-variation-settings 520ms var(--ease-resolve);
+}
+@media (hover: hover) and (pointer: fine) {
+  .email-link:hover {
+    font-variation-settings: 'wdth' 86;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .email-link {
+    transition: none;
   }
 }

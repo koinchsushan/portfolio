@@ -6,10 +6,10 @@ import Work from '@/app/work/[slug]/page'
 import { caseStudies } from '@/content'
 
 describe('site renders', () => {
-  it('home has one h1 and seven labelled sections', () => {
+  it('home has one h1 and six labelled sections', () => {
     const { container } = render(<Home />)
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
-    expect(container.querySelectorAll('section[aria-labelledby]')).toHaveLength(7)
+    expect(container.querySelectorAll('section[aria-labelledby]')).toHaveLength(6)
   })
 
   it('states each project figure and sentence as page text, not only in 3D', () => {

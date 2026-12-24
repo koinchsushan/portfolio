@@ -9,7 +9,7 @@ import { scrollToTarget } from '@/lib/smoothScroll'
  *
  * Without it, those clicks fell through to Next's router, which does nothing
  * for the URL you are already on. Clicking Trajectory while the address bar
- * already read `/#trajectory` left the page where it was, and Home or the
+ * already read `/#journey` left the page where it was, and Home or the
  * logo never returned to the top from mid-page. Here the click always
  * scrolls, whatever the current hash is.
  *

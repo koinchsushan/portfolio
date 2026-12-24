@@ -13,9 +13,8 @@ const SECTIONS: { id: string; nav: string }[] = [
   { id: 'hero', nav: '/' },
   { id: 'work', nav: '/#work' },
   { id: 'research', nav: '/research' },
-  { id: 'stack', nav: '/research' },
-  { id: 'trajectory', nav: '/#trajectory' },
-  { id: 'about', nav: '/#trajectory' },
+  { id: 'skills', nav: '/#skills' },
+  { id: 'journey', nav: '/#journey' },
   { id: 'contact', nav: '/#contact' },
 ]
 
@@ -29,7 +28,8 @@ const DESTINATIONS: { href: string; label: string; newTab?: boolean }[] = [
   { href: '/', label: 'Home' },
   { href: '/#work', label: 'Work' },
   { href: '/research', label: 'Research' },
-  { href: '/#trajectory', label: 'Journey' },
+  { href: '/#skills', label: 'Skills' },
+  { href: '/#journey', label: 'Journey' },
   { href: '/#contact', label: 'Contact' },
   { href: '/resume', label: 'CV', newTab: true },
 ]

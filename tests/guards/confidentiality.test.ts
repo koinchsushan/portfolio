@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { createHash } from 'node:crypto'
+import { inflateSync } from 'node:zlib'
 import { readFile } from 'node:fs/promises'
 import { globby } from 'globby'
 
@@ -27,6 +28,26 @@ function tokenize(text: string): string[] {
   return [...words, ...digitRuns]
 }
 
+/** Joins the pieces of text drawn on each page. Enough for simple fonts, which
+ *  is how Word writes a contact line, and for spotting digits. */
+function pdfText(file: Buffer): string {
+  const raw = file.toString('latin1')
+  let text = ''
+  for (const match of raw.matchAll(/\/Length (\d+)[^]*?stream\r?\n/g)) {
+    const start = match.index + match[0].length
+    let body: string
+    try {
+      body = inflateSync(file.subarray(start, start + Number(match[1]))).toString('latin1')
+    } catch {
+      continue
+    }
+    for (const run of body.matchAll(/\[([^\]]*)\] TJ/g)) {
+      text += [...run[1].matchAll(/\(((?:\\.|[^\\)])*)\)/g)].map((piece) => piece[1]).join('')
+    }
+  }
+  return text
+}
+
 async function projectTextFiles(): Promise<string[]> {
   return globby(['**/*.{ts,tsx,js,jsx,css,md,json,html,svg,txt}'], {
     gitignore: true,
@@ -49,6 +70,22 @@ describe('confidentiality guard', () => {
       }
     }
     expect(violations).toEqual([])
+  })
+
+  // PDFs keep their text in compressed streams, split into small pieces, so the
+  // scan above cannot see inside them. The site serves the CV as a PDF, and the
+  // owner's phone number once went out that way.
+  it('finds no forbidden token inside a served PDF', async () => {
+    const files = await globby('public/**/*.pdf')
+    expect(files.length).toBeGreaterThan(0)
+    for (const file of files) {
+      const text = pdfText(await readFile(file))
+      expect(text).toContain('SUSHAN SUNUWAR')
+      const digits = text.match(/\+?\d[\d\s().-]{7,}\d/g) ?? []
+      const candidates = [...tokenize(text), ...digits.map((d) => d.replace(/[^\d+]/g, ''))]
+      expect(candidates.filter((t) => FORBIDDEN_TOKEN_HASHES.has(sha(t)))).toEqual([])
+      expect(text).not.toMatch(/\+44\s?\d/)
+    }
   })
 
   it('tokenizes and matches, proven with a sentinel', () => {
