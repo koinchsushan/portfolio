@@ -11,6 +11,7 @@
   --color-ink: var(--ink);
   --color-paper: var(--paper);
   --color-studio: var(--studio);
+  --color-rail: var(--rail-yellow);
 
   --font-sans: var(--font-body);
   --font-mono: var(--font-body);
@@ -385,6 +386,7 @@ a[aria-current='true'] > .link-datum::after {
   font-family: var(--font-anybody);
   font-weight: 650;
   justify-items: center;
+  white-space: nowrap;
 }
 .stretch-link > span:first-child,
 .stretch-link::before {

@@ -1,23 +1,6 @@
-import { CanvasTexture, SRGBColorSpace } from 'three'
 import type { SampleEmail } from '@/content/sampleEmails'
 import type { ScenePalette } from '@/lib/scenes/palette'
-
-function fontFamily(variable: string) {
-  return getComputedStyle(document.documentElement).getPropertyValue(variable).trim() || 'sans-serif'
-}
-
-function draw(width: number, height: number, paint: (ctx: CanvasRenderingContext2D) => void) {
-  const canvas = document.createElement('canvas')
-  canvas.width = width
-  canvas.height = height
-  const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('No 2D canvas for scene textures')
-  paint(ctx)
-  const texture = new CanvasTexture(canvas)
-  texture.colorSpace = SRGBColorSpace
-  texture.anisotropy = 8
-  return texture
-}
+import { draw, fontFamily } from '../drawing'
 
 /** The email as it arrives, with the useful details marked by highlighter. */
 export function emailTexture(email: SampleEmail, c: ScenePalette) {

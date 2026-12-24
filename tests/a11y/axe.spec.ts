@@ -81,6 +81,8 @@ test.describe('reduced motion renders a complete static composition', () => {
     await expect(page.locator('.scene-poster').first()).toBeVisible()
     await page.getByRole('button', { name: /quote pls/i }).click()
     await expect(page.getByTestId('quote-result')).toContainText('part QR-07, quantity 40')
+    await page.getByRole('button', { name: 'Show me an answer' }).click()
+    await expect(page.getByTestId('puzzle-result')).toContainText('Solved')
 
     // Every heading in the static composition is present and carries real
     // text (the reveal-text safety net keeps this true even before any

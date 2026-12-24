@@ -6,6 +6,7 @@ import { Group, MathUtils, Mesh, MeshStandardMaterial, Plane, Vector3 } from 'th
 import { sampleEmails } from '@/content/sampleEmails'
 import { readScenePalette } from '@/lib/scenes/palette'
 import { isThrownIn, type QuoteState } from '@/lib/scenes/quoteMachine'
+import { approach } from '../drawing'
 import { box, disc, merge, part } from '../parts'
 import { StudioCanvas, useActiveFrame } from '../StudioCanvas'
 import type { SceneContext } from '../SceneStage'
@@ -33,9 +34,6 @@ function arrangement(portrait: boolean) {
         size: 1,
       }
 }
-
-/** Frame-rate independent ease towards a value. */
-const approach = (from: number, to: number, rate: number, dt: number) => MathUtils.lerp(from, to, 1 - Math.exp(-rate * dt))
 
 function Workshop({
   state,

@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { SceneStage, type SceneContext } from '@/components/scenes/SceneStage'
+import { CardTable } from '@/components/scenes/puzzle/CardTable'
+import { TrainYard } from '@/components/scenes/train/TrainYard'
+import { VoiceGate } from '@/components/scenes/voice/VoiceGate'
 import { QuoteMachine } from '@/components/scenes/quote/QuoteMachine'
 
 const poster = { src: '/scenes/quote.webp', width: 16, height: 9 }
@@ -79,5 +82,47 @@ describe('quote machine controls', () => {
     expect(screen.getByTestId('quote-result')).toHaveTextContent(
       'Quote ready: part TT-918, quantity 2, needed by tomorrow.',
     )
+  })
+})
+
+describe('room controls with motion off', () => {
+  const press = (name: RegExp | string) => fireEvent.click(screen.getByRole('button', { name }))
+  beforeEach(() => device({ reducedMotion: true }))
+
+  it('shows the whole orb conversation, and the gate verdict', async () => {
+    render(<VoiceGate />)
+    press('Talk to the orb')
+    expect(screen.getByTestId('voice-result')).toHaveTextContent(/Orb: Hi!.*You: An app.*Orb: Great/)
+    press(/another app/)
+    expect(await screen.findByText(/Stopped at the gate/)).toBeInTheDocument()
+    press(/Loved your pitch/)
+    expect(await screen.findByText(/^Delivered/)).toBeInTheDocument()
+  })
+
+  it('only lets a module be held once the train is apart', () => {
+    render(<TrainYard />)
+    const hold = screen.getByRole('button', { name: 'Hold Claims' })
+    expect(hold).toHaveAttribute('aria-disabled', 'true')
+    fireEvent.click(hold)
+    expect(screen.getByTestId('train-result')).toHaveTextContent(/all five wait/)
+    press('Pull the lever')
+    press('Hold Claims')
+    expect(screen.getByTestId('train-result')).toHaveTextContent('Claims on hold. The other 4 keep running.')
+    expect(screen.getByRole('button', { name: 'Release Claims' })).toBeInTheDocument()
+  })
+
+  it('plays the whole puzzle from plain buttons, then shows the placements', () => {
+    render(<CardTable />)
+    const square = (row: number, col: number) => screen.getByRole('button', { name: new RegExp(`^Row ${row}, column ${col}:`) })
+    const [king, queen] = [1, 2]
+    for (const [row, col, times] of [
+      [1, 1, king], [1, 2, queen], [2, 2, king], [2, 3, queen], [3, 3, king],
+    ]) for (let i = 0; i < times; i += 1) fireEvent.click(square(row, col))
+    expect(screen.getByTestId('puzzle-result')).toHaveTextContent('1 card to place.')
+    // All three Kings are down, so a single press now gives the last Queen.
+    fireEvent.click(square(3, 1))
+    expect(screen.getByTestId('puzzle-result')).toHaveTextContent(/^Solved/)
+    press('See where people put cards')
+    expect(screen.getByTestId('puzzle-result')).toHaveTextContent('58% of 5,260 final placements')
   })
 })
