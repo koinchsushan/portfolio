@@ -51,7 +51,7 @@ export interface CaseStudy {
 }
 
 /** The project colours, mapped to `.room-*` classes in globals.css. */
-export type RoomTone = 'coral' | 'yellow' | 'blue' | 'green'
+export type RoomTone = 'matcha' | 'teal' | 'night' | 'blue' | 'yellow' | 'green'
 
 export interface Room {
   tone: RoomTone

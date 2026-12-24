@@ -78,7 +78,7 @@ export function buildPiece(kind: PieceKind, c: ScenePalette): BufferGeometry {
       return merge([
         part(box(1.5, 1.05, 0.14), c.paper, 0, 0, 0.07),
         part(slab(flap, 0.015, 0.012), c.studio, 0, 0, 0.145),
-        part(disc(0.13, 0.06), c.blue, 0, -0.08, 0.2),
+        part(disc(0.13, 0.06), c.night, 0, -0.08, 0.2),
       ])
     }
     case 'heart':
@@ -90,13 +90,13 @@ export function buildPiece(kind: PieceKind, c: ScenePalette): BufferGeometry {
       return merge([part(box(0.8, 1.12, 0.07, 0.035), c.paper, 0, 0, 0.035), ...spadeParts(0.21, c.ink, 0.07)])
     case 'bubble':
       return merge([
-        part(slab(bubbleShape(1.18, 0.74, 0.26), 0.16, 0.04), c.coral, 0, 0.1, 0.04),
+        part(slab(bubbleShape(1.18, 0.74, 0.26), 0.16, 0.04), c.matcha, 0, 0.1, 0.04),
         ...[-0.27, 0, 0.27].map((x) => part(disc(0.075, 0.04), c.paper, x, 0.1, 0.25)),
       ])
     case 'car':
       return merge([
-        part(box(1.86, 0.62, 0.5, 0.13), c.yellow, 0, 0.1, 0.25),
-        part(box(1.6, 0.1, 0.4, 0.05), c.ink, 0, 0.44, 0.25),
+        part(box(1.86, 0.62, 0.5, 0.13), c.teal, 0, 0.1, 0.25),
+        part(box(1.6, 0.1, 0.4, 0.05), c.navy, 0, 0.44, 0.25),
         ...[-0.55, 0, 0.55].map((x) => part(box(0.36, 0.26, 0.06, 0.03), c.ink, x, 0.16, 0.5)),
         ...[-0.55, 0.55].flatMap((x) => [
           part(disc(0.17, 0.46), c.ink, x, -0.28, 0.27),
@@ -109,9 +109,9 @@ export function buildPiece(kind: PieceKind, c: ScenePalette): BufferGeometry {
     case 'quote':
       return merge([
         part(box(0.95, 1.25, 0.08, 0.04), c.paper, 0, 0, 0.04),
-        part(box(0.71, 0.2, 0.03, 0.015), c.blue, 0, 0.4, 0.09),
+        part(box(0.71, 0.2, 0.03, 0.015), c.night, 0, 0.4, 0.09),
         ...[0.13, -0.05, -0.23].map((y) => part(box(0.71, 0.06, 0.02, 0.01), c.studio, 0, y, 0.085)),
-        part(disc(0.12, 0.04), c.green, 0.24, -0.42, 0.095),
+        part(disc(0.12, 0.04), c.lime, 0.24, -0.42, 0.095),
       ])
   }
 }

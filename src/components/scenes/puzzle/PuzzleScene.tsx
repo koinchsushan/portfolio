@@ -90,8 +90,8 @@ function Table({
   const { solved } = judge(state)
 
   const art = useMemo(() => {
-    const dark = `#${new Color(c.green).multiplyScalar(0.42).getHexString()}`
-    const light = `#${new Color(c.green).lerp(new Color(c.paper), 0.05).getHexString()}`
+    const dark = `#${new Color(c.blue).multiplyScalar(0.36).getHexString()}`
+    const light = `#${new Color(c.blue).lerp(new Color(c.paper), 0.12).getHexString()}`
     return {
       faces: CARDS.map((card) => faceTexture(card, c)),
       card: box(FACE[0], FACE[1], 0.08, 0.04),

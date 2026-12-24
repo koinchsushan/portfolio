@@ -73,21 +73,24 @@ body {
   font-feature-settings: 'tnum' 1;
 }
 
-/* ROOMS. One colour per project, taken over completely. Each class repoints
-   the role tokens, so text, rules and focus rings inside stay readable. */
-.room-coral,
+/* ROOMS. Each project fills its room with its company's own colour. A class
+   repoints the role tokens, so text, rules and focus rings inside stay
+   readable without knowing where they are. */
+.room-matcha { --ground: var(--matcha); }
+.room-teal { --ground: var(--teal); }
+.room-yellow { --ground: var(--rail-yellow); }
+.room-matcha,
+.room-teal,
 .room-yellow {
   --bone: var(--ink);
   --label: var(--ink);
   --signal: var(--ink);
   --grid: color-mix(in srgb, var(--ink) 30%, transparent);
 }
-.room-coral {
-  --ground: var(--coral);
-}
-.room-yellow {
-  --ground: var(--rail-yellow);
-}
+.room-night { --ground: var(--night); }
+.room-blue { --ground: var(--airmail-blue); }
+.room-green { --ground: var(--table-green); }
+.room-night,
 .room-blue,
 .room-green {
   --bone: var(--paper);
@@ -95,18 +98,27 @@ body {
   --signal: var(--paper);
   --grid: color-mix(in srgb, var(--paper) 35%, transparent);
 }
-.room-blue {
-  --ground: var(--airmail-blue);
-}
-.room-green {
-  --ground: var(--table-green);
-}
-.room-coral,
-.room-yellow,
-.room-blue,
-.room-green {
+/* Named one by one: `.room-inner` and `.room-title` are not rooms. */
+:is(.room-matcha, .room-teal, .room-yellow, .room-night, .room-blue, .room-green) {
   background: var(--ground);
   color: var(--bone);
+}
+/* Javra's site is black with a green glow at the edges. This room lights its
+   machine the same way, which also gives the shadows something to fall on. */
+.room-night.room-night {
+  background:
+    radial-gradient(48rem 34rem at 68% 58%, color-mix(in srgb, var(--lime) 34%, transparent), transparent 72%),
+    var(--night);
+}
+.room-night {
+  --signal: var(--lime);
+}
+.room-night .stretch-button:not(.is-quiet) {
+  background: var(--lime);
+  color: var(--night);
+}
+.room-night .room-title {
+  color: var(--lime);
 }
 /* A paper surface inside a room goes back to ink on paper. */
 .on-paper {
@@ -435,11 +447,11 @@ a[aria-current='true'] > .link-datum::after {
 /* TIMELINE. Strips share one row and trade width, so opening one reads as the
    others making room. On phones they stack, and trade height instead. */
 .tone-paper { --fill: var(--paper); --on: var(--ink); }
-.tone-ink { --fill: var(--ink); --on: var(--paper); }
 .tone-coral { --fill: var(--coral); --on: var(--ink); }
-.tone-yellow { --fill: var(--rail-yellow); --on: var(--ink); }
+.tone-matcha { --fill: var(--matcha); --on: var(--ink); }
+.tone-teal { --fill: var(--teal); --on: var(--ink); }
+.tone-night { --fill: var(--night); --on: var(--lime); }
 .tone-blue { --fill: var(--airmail-blue); --on: var(--paper); }
-.tone-green { --fill: var(--table-green); --on: var(--paper); }
 
 .timeline {
   display: flex;

@@ -14,7 +14,9 @@ export const OG_COLOURS = {
   studio: '#e3e6eb',
   ink: '#15171c',
   paper: '#f4f6f9',
-  coral: '#ff6b5e',
+  matcha: '#79ab48',
+  teal: '#4fc4ce',
+  night: '#121c0c',
   yellow: '#ffc62b',
   blue: '#2450e6',
   green: '#0f6b4b',
@@ -22,7 +24,9 @@ export const OG_COLOURS = {
 
 const INK_ON: Record<RoomTone | 'studio', string> = {
   studio: OG_COLOURS.ink,
-  coral: OG_COLOURS.ink,
+  matcha: OG_COLOURS.ink,
+  teal: OG_COLOURS.ink,
+  night: '#96ea63',
   yellow: OG_COLOURS.ink,
   blue: OG_COLOURS.paper,
   green: OG_COLOURS.paper,

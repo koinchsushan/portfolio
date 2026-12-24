@@ -6,6 +6,17 @@ export interface ScenePalette {
   yellow: string
   blue: string
   green: string
+  matcha: string
+  olive: string
+  teal: string
+  navy: string
+  night: string
+  lime: string
+  claims: string
+  eligibility: string
+  payments: string
+  remittance: string
+  mobile: string
 }
 
 const VARIABLES: Record<keyof ScenePalette, string> = {
@@ -16,6 +27,17 @@ const VARIABLES: Record<keyof ScenePalette, string> = {
   yellow: '--rail-yellow',
   blue: '--airmail-blue',
   green: '--table-green',
+  matcha: '--matcha',
+  olive: '--olive',
+  teal: '--teal',
+  navy: '--navy',
+  night: '--night',
+  lime: '--lime',
+  claims: '--area-claims',
+  eligibility: '--area-eligibility',
+  payments: '--area-payments',
+  remittance: '--area-remittance',
+  mobile: '--area-mobile',
 }
 
 /** The 3D scenes take their colours from tokens.css, never a second copy. */

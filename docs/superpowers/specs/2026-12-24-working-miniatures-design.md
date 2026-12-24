@@ -33,10 +33,10 @@ The client work cannot be shown, because it is private enterprise software. So e
 
 ```
 HERO           bright studio, loose pieces, giant stretching type
-FOUNDERMATCHA  coral room    voice orb and message gate
-VIVEKA HEALTH  yellow room   one train becomes five
-PROPONENT      blue room     email in, quote out
-RESEARCH       green table   the real card puzzle, playable
+FOUNDERMATCHA  matcha room   voice orb and message gate
+VIVEKA HEALTH  teal room     one train becomes five
+PROPONENT      dark room     email in, quote out
+RESEARCH       blue table    the real card puzzle, playable
 SKILLS         studio        blocks to pick up and throw
 JOURNEY        studio        portrait, short story, timeline
 CONTACT        studio        form and links
@@ -110,17 +110,20 @@ The new CV (18 December 2026) wins every conflict. Older achievements it leaves 
 
 A bright photo studio, taken from the new portrait: a pale wall and one shaft of window light. All scenes share that light direction.
 
+**Changed on 2026-12-24 at Sushan's request:** each project now wears its company's own colours, read from their public sites. This replaces the "no brand colours" rule in the original spec. Logos, screenshots and product imagery are still not used.
+
 | Name | Hex | Used for |
 |---|---|---|
-| Studio | `#E3E6EB` | Default background |
-| Ink | `#15171C` | Text, dark parts |
-| Paper | `#F4F6F9` | Cards, and text on blue and green |
-| Coral | `#FF6B5E` | Foundermatcha |
-| Rail yellow | `#FFC62B` | Viveka Health |
-| Airmail blue | `#2450E6` | Proponent |
-| Card-table green | `#0F6B4B` | Research |
+| Studio, Ink, Paper | `#E3E6EB` `#15171C` `#F4F6F9` | Background, text, cards |
+| Matcha, Olive | `#79AB48` `#5B7148` | Foundermatcha, from foundermatcha.com |
+| Teal, Navy | `#4FC4CE` `#293B48` | Viveka Health, from vivekahealth.com |
+| Night, Lime | `#121C0C` `#96EA63` | Proponent, from Javra's site, javra.com |
+| Airmail blue | `#2450E6` | The card study, links |
+| Rail yellow, Table green, Coral | `#FFC62B` `#0F6B4B` `#FF6B5E` | The other studies, skills, small accents |
 
-Text is ink on studio, coral and yellow, and paper on blue and green. All five pairs measure 5.7:1 or better (AA needs 4.5:1).
+The train's carriages use the colours vivekahealth.com gives each product area. Fraud has none there, so it takes the one left over.
+
+Text meets AA contrast (4.5:1) in every room, and a test checks it.
 
 **Type.** Headlines use **Anybody**, whose letters can stretch from very narrow to very wide, so words can physically squeeze and expand. Everything else uses **Atkinson Hyperlegible Next**, designed for legibility, which suits the headline's claim. No monospace labels, no all-caps labels, no numbered sections.
 

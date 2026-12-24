@@ -38,7 +38,7 @@ export function emailTexture(email: SampleEmail, c: ScenePalette) {
         y += 76
       }
       if (marked.has(i)) {
-        ctx.fillStyle = c.yellow
+        ctx.fillStyle = c.lime
         ctx.fillRect(x - 6, y - 46, w + 12, 60)
         ctx.fillStyle = c.ink
       }
@@ -77,7 +77,7 @@ export function cardTexture(c: ScenePalette) {
 export function chipTexture(value: string, c: ScenePalette) {
   const body = fontFamily('--font-body')
   return draw(512, 98, (ctx) => {
-    ctx.fillStyle = c.yellow
+    ctx.fillStyle = c.lime
     ctx.fillRect(0, 0, 512, 98)
     ctx.fillStyle = c.ink
     ctx.font = `700 60px ${body}`

@@ -1,6 +1,6 @@
 /**
  * Design tokens for the working miniatures look: a bright photo studio, taken
- * from the owner's portrait, with one bold colour per project. See
+ * from the owner's portrait, with each project in its company's own colours. See
  * docs/superpowers/specs/2026-12-24-working-miniatures-design.md.
  */
 
@@ -14,6 +14,21 @@
   --table-green: #0f6b4b;
   /* A seventh block colour for the skills pile: ink let down with studio. */
   --slate: #565e6e;
+
+  /* The companies' own colours, read from their public sites on 2026-12-24:
+     foundermatcha.com, vivekahealth.com and javra.com. */
+  --matcha: #79ab48;
+  --olive: #5b7148;
+  --teal: #4fc4ce;
+  --navy: #293b48;
+  --night: #121c0c;
+  --lime: #96ea63;
+  /* vivekahealth.com gives each product area a colour. So does the train. */
+  --area-claims: #d63556;
+  --area-eligibility: #febf0e;
+  --area-payments: #d0dd26;
+  --area-remittance: #5fbb55;
+  --area-mobile: #4aa6dc;
 
   /* Roles. Sections use these; a `.room-*` class repoints them, so anything
      placed inside a room picks up readable colours without knowing where it is. */

@@ -59,7 +59,7 @@ It also loads each scene just before it is needed, pauses it when out of view, a
 
 **Accessible throughout.** Every scene has ordinary buttons and announces its result as text. The site targets WCAG 2.1 AA, and every page is scanned in a real browser.
 
-**Design tokens.** Colours are in [`src/styles/tokens.css`](src/styles/tokens.css). Each project owns one colour, and a `.room-*` class makes everything inside it readable. Headlines use Anybody, whose letters stretch from very narrow to very wide; everything else is Atkinson Hyperlegible Next.
+**Design tokens.** Colours are in [`src/styles/tokens.css`](src/styles/tokens.css). Each project wears its company's own colours, read from its public site, and a `.room-*` class makes everything inside it readable. Headlines use Anybody, whose letters stretch from very narrow to very wide; everything else is Atkinson Hyperlegible Next.
 
 ## Running it locally
 
