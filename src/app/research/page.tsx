@@ -43,6 +43,7 @@ export default function ResearchPage() {
           <article
             key={item.repo}
             aria-labelledby={id}
+            data-tone={tone}
             className={`room-${tone} relative -mt-10 rounded-t-[2.5rem] pb-28 pt-16 last:mb-0 sm:pt-24`}
           >
             <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-x-14 gap-y-10 px-6 lg:grid-cols-12">

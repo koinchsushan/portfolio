@@ -97,6 +97,7 @@ The contact route also limits messages by IP address, rejects anything sent fast
 | `npm test` | Unit tests |
 | `npm run test:a11y` | Browser and accessibility tests, against a fresh production build |
 | `node scripts/capture-stills.mjs` | Photograph the finished scenes again, after changing how one looks. Needs the dev server running |
+| `node scripts/cut-nav-pieces.mjs` | Cut the navigation's little pieces out of the new hero picture |
 
 The last two need a browser. Set `PLAYWRIGHT_CHANNEL=chrome` to use an installed Chrome instead of Playwright's own download. The share images use PNG copies of the same stills, in `src/assets/og`.
 
