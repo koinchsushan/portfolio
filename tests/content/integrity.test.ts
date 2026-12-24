@@ -70,7 +70,8 @@ describe('CV metrics are exact', () => {
   it('uses the verified figures', () => {
     expect(all).toContain('450,000+')
     expect(all).toContain('10,000+')
-    expect(all).toContain('~4,000')
+    expect(all).toContain('3,600+')
+    expect(all).not.toContain('4,000')
     expect(all).not.toContain('3,000')
   })
 

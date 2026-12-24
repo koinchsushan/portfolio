@@ -1,6 +1,8 @@
 import type { CaseStudy } from './types'
 
-// Facts come from the CV dated 18 December 2026. Where an earlier CV carries
+// Facts come from the CV dated 18 December 2026, except Foundermatcha's user
+// count: foundermatcha.com showed 3,692 on 2026-12-24, so the owner chose 3,600+
+// here over the CV's ~4,000. Where an earlier CV carries
 // an achievement the new one leaves out, it appears here and nowhere else.
 // The internal quotation product name is never written, only "a machine
 // learning quotation system", per the original spec's confidentiality rule.
@@ -14,7 +16,7 @@ export const caseStudies: CaseStudy[] = [
     dates: 'Jun 2026 - Current',
     stack: ['TypeScript', 'React', 'Flutter', 'Python/Flask', 'LangGraph', 'Firebase'],
     situation: [
-      'Foundermatcha is an early-stage AI matching platform on iOS, Android and web, with around 4,000 users.',
+      'Foundermatcha is an early-stage AI matching platform on iOS, Android and web, with more than 3,600 users.',
       'The business depends on conversations staying on the platform, and on new people seeing its value before they lose interest.',
     ],
     constraint:
@@ -24,7 +26,7 @@ export const caseStudies: CaseStudy[] = [
       'I built voice and text onboarding on LangGraph and the OpenAI Realtime API, with a guest experience that comes before sign-up. I write the assistants\' prompts and test them against sample conversations, so hallucinations are caught before release.',
     ],
     outcomes: [
-      { value: '~4,000', label: 'users on the live product' },
+      { value: '3,600+', label: 'users on the live product' },
       { value: '2×', label: 'connections made, after I designed the networking layer' },
       { value: '4 → 1', label: 'chat systems merged into one shared layer' },
     ],
@@ -44,7 +46,7 @@ export const caseStudies: CaseStudy[] = [
       tone: 'matcha',
       sentence:
         'I build AI onboarding, trust and safety, and billing for a founder-matching app, as one of four engineers.',
-      figure: { value: '~4,000', label: 'users' },
+      figure: { value: '3,600+', label: 'users' },
     },
   },
   {

@@ -50,7 +50,7 @@ About 40 loose pieces (envelopes, cards, chat bubbles, train cars, blocks) drift
 ### Foundermatcha: the orb and the gate
 - Tap a glowing orb and a scripted onboarding exchange plays as captions while the orb pulses.
 - Choose one of three sample messages and send it. Two pass through the gate. The one that tries to move the chat elsewhere is stopped.
-- **Figure:** ~4,000 users.
+- **Figure:** 3,600+ users.
 - **Sentence:** "I build AI onboarding, trust and safety, and billing for a founder-matching app, as one of four engineers."
 - The gate is scripted. It must not show or hint at how the real detection works.
 
@@ -93,7 +93,7 @@ The new CV (18 December 2026) wins every conflict. Older achievements it leaves 
 
 | Fact | Now | Becomes |
 |---|---|---|
-| Foundermatcha users | ~3,000 | ~4,000 |
+| Foundermatcha users | ~3,000 | 3,600+ (Sushan's choice; the company site showed 3,692, the CV says ~4,000) |
 | Team and pace | Five engineers, two-week cycles | Four engineers, weekly cycles |
 | Foundermatcha work | Chat, networking, email | Adds trust and safety, AI onboarding, AI testing, subscriptions, newsletters, scheduling |
 | Research team | Three researchers, London Met | Five researchers, London Met and Sussex |
