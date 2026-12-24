@@ -10,7 +10,7 @@ export const roles: Role[] = [
     title: 'Software Engineer',
     dates: 'Jun 2026 - Current',
     stack: ['TypeScript', 'React', 'Flutter', 'Python/Flask', 'LangGraph', 'Firebase'],
-    context: 'Early-stage AI matching platform on iOS, Android and web, ~4,000 users.',
+    context: 'Early-stage AI matching platform on iOS, Android and web, 3,600+ users.',
     bullets: [
       'Owns features end to end across mobile, web, admin panel and AI backend in a team of four, on weekly cycles.',
       'Built the trust and safety system, AI onboarding, and co-built subscriptions.',
