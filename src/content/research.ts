@@ -5,22 +5,22 @@ import type { ResearchItem } from './types'
 // though the flight price study was Sushan's dissertation.
 export const research: ResearchItem[] = [
   {
-    title: 'Behavioural trial-replay research platform',
+    title: 'How people solve a card puzzle',
     repo: 'github.com/koinchsushan/CardsProblemAnalysis',
-    year: '2025',
-    stack: ['Python', 'Flask', 'Chart.js', 'Pandas', 'Matplotlib'],
+    year: '2025/26',
+    stack: ['Python', 'Flask', 'Pandas', 'Chart.js', 'SQLite', 'Render'],
     licence: 'MIT',
-    forks: 3,
     liveDemo: false,
+    summary: 'I led the engineering, and co-authored the paper. Blank hint cards roughly doubled success.',
     blurb:
-      "A live web application replacing three researchers' separate local Python scripts, covering 845 trials from 228 participants. Self-service dataset upload, validated, atomically written and revertible in one click, is backed by a 21-test suite, and an interactive visualisation layer (animated trial replay, spatial heatmaps, learning curves, error-pattern breakdowns across eight analyses) is unified by a tokenised design system with full dark mode. Published open source under MIT with a contributor guide and documented releases; co-authoring the resulting paper on the blank-card hint effect.",
+      "A psychology study by London Metropolitan University and the University of Sussex: 845 trials, 228 participants, four conditions. I combined five researchers' separate analyses into one web app, with trial replay, heatmaps and an eight-part dashboard, and wrote about 77% of the code. New data can be uploaded, checked and rolled back in one click, backed by 21 tests. The paper is under review.",
   },
   {
     title: 'Forecasting UK housing affordability risk',
     repo: 'github.com/koinchsushan/houseAffordabilityDSS',
     year: '2025/26',
     // Owner's own project summary, given in session on 2026-09-11. Every
-    // figure is his: 3.5x earnings in 1997 to 7.7x in 2024, no region back
+    // figure is his: 3.5x earnings in 1997 to 7.7x in 2024 (England; ONS), no region back
     // below the ONS five-times benchmark since 2004 (the North East sat at
     // exactly 5.0 in 2025, so "below" is the accurate word, not "above five
     // everywhere"), five government datasets in a 29-year regional panel,
@@ -34,7 +34,7 @@ export const research: ResearchItem[] = [
     summary:
       'No region has returned below five times earnings since 2004, and none is forecast to reach a lower risk tier by 2030.',
     blurb:
-      'Median house prices in England and Wales went from 3.5 times earnings in 1997 to 7.7 times in 2024, and no region has returned below the ONS benchmark of five since 2004. This decision-support system joins five government datasets into a 29-year regional panel, forecasts every region to 2030, and turns the result into auditable policy recommendations from a command-line tool. The interpretable model won: fixed-effects OLS reached a cross-validated R-squared of 0.9805 against 0.9676 for a Random Forest that overfitted. SHAP shows the same drivers lifting London and pulling the North East down, and no region is forecast to reach a lower risk tier by 2030.',
+      "In England a typical home cost 3.5 times earnings in 1997 and 7.7 times in 2024. This decision-support tool joins five government datasets into a 29-year regional panel, forecasts every region to 2030, and turns the result into policy recommendations. The interpretable model won: fixed-effects regression scored an R-squared of 0.98, against 0.97 for a Random Forest that overfitted.",
   },
   {
     title: 'Predicting flight price spikes',
@@ -51,6 +51,6 @@ export const research: ResearchItem[] = [
     summary:
       'The LSTM lost every statistical comparison, yet is the right model once a missed rise costs 28 times a false alarm.',
     blurb:
-      'Comparison sites tell you what a fare is. This study asks whether you can tell it is about to jump, a classification framing no published study had applied to flight prices. SARIMA, XGBoost and an LSTM were tested on 1,943,082 Expedia fare records across 63,301 US domestic flights, under five rounds of rolling-origin validation. Spikes are predictable better than chance (ROC AUC around 0.86), but at a useful catch rate three warnings in four are false alarms. The sharpest finding: the LSTM lost every statistical comparison, yet it is the right model once a missed rise costs 28 times a false alarm.',
+      "Comparison sites tell you what a fare is. This study asks whether you can tell it is about to jump. I tested three families of model on 1,943,082 fare records from 63,301 US flights. Rises are predictable better than chance, but at a useful catch rate three warnings in four are false alarms. So the right model depends on what each mistake costs you.",
   },
 ]

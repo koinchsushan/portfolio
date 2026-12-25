@@ -14,7 +14,7 @@ const EMPTY_FIELDS = { name: '', email: '', message: '' }
 const MESSAGE_MAX = 2000
 
 const inputClass =
-  'w-full rounded-[var(--radius)] border border-grid bg-panel px-4 py-3 text-16 text-bone placeholder:text-label transition-colors duration-150 disabled:opacity-50 aria-invalid:border-2 aria-invalid:border-bone'
+  'w-full rounded-[var(--radius)] border-2 border-grid bg-studio/50 px-4 focus:border-signal py-3 text-16 text-bone placeholder:text-label transition-colors duration-150 disabled:opacity-50 aria-invalid:border-2 aria-invalid:border-bone'
 
 /**
  * One field: mono label above the control, optional helper text, error
@@ -42,18 +42,18 @@ function Field({
     <div className="group flex flex-col gap-2">
       <label
         htmlFor={id}
-        className="font-mono text-12 uppercase tracking-[0.14em] text-label transition-colors duration-[var(--dur-hover)] group-has-[:focus]:text-bone"
+        className="text-14 text-label transition-colors duration-[var(--dur-hover)] group-has-[:focus]:text-bone"
       >
         {label}
       </label>
       {children}
       {helper && (
-        <p id={`${id}-helper`} className="font-mono text-12 leading-relaxed text-label">
+        <p id={`${id}-helper`} className="text-14 leading-relaxed text-label">
           {helper}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="flex items-baseline gap-1.5 font-mono text-12 font-medium text-bone">
+        <p id={`${id}-error`} className="flex items-baseline gap-1.5 text-14 font-medium text-bone">
           <span aria-hidden="true">!</span>
           <span>{error}</span>
         </p>
@@ -64,15 +64,15 @@ function Field({
 
 function SuccessPanel({ name, onReset }: { name: string; onReset: () => void }) {
   return (
-    <div className="disclose-item flex flex-col gap-4 border-l-2 border-signal py-1 pl-5">
-      <p className="font-mono text-12 uppercase tracking-[0.14em] text-signal">Message sent</p>
+    <div className="disclose-item flex flex-col gap-4">
+      <h3 className="font-subhead text-28 text-bone">Message sent</h3>
       <p className="max-w-[42ch] text-16 leading-relaxed text-bone">
         Thanks{name ? `, ${name}` : ''}. I read every message myself and will reply from this address.
       </p>
       <button
         type="button"
         onClick={onReset}
-        className="press self-start font-mono text-14 text-label underline decoration-grid decoration-1 underline-offset-4 transition-colors duration-[var(--dur-hover)] hover:text-bone hover:decoration-bone"
+        className="press self-start text-16 text-label underline decoration-grid decoration-1 underline-offset-4 transition-colors duration-[var(--dur-hover)] hover:text-bone hover:decoration-bone"
       >
         Send another message
       </button>
@@ -233,7 +233,7 @@ export function ContactForm() {
         <SuccessPanel name={status.name} onReset={() => setStatus({ kind: 'idle' })} />
       ) : (
         <form noValidate onFocus={markStarted} onSubmit={handleSubmit} className="flex flex-col gap-6">
-          <p className="font-mono text-12 uppercase tracking-[0.14em] text-label">Send a message</p>
+          <h3 className="font-subhead text-28 text-bone">Send a message</h3>
 
           <Field id={nameId} label="Name" error={fieldErrors.name}>
             <input
@@ -299,7 +299,7 @@ export function ContactForm() {
               disabled={isSubmitting}
               className={`${inputClass} resize-y`}
             />
-            <p className="-mt-1 self-end font-mono text-12 tabular-nums text-label" aria-hidden="true">
+            <p className="-mt-1 self-end text-14 tabular-nums text-label" aria-hidden="true">
               {fields.message.length} / {MESSAGE_MAX}
             </p>
           </Field>
@@ -324,13 +324,13 @@ export function ContactForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="whitespace-nowrap rounded-[var(--radius)] bg-signal px-6 py-3 font-mono text-14 text-ground transition-[translate,scale,filter] duration-[var(--dur-tap)] ease-[var(--ease-resolve)] hover:-translate-y-px hover:brightness-110 active:translate-y-px active:scale-[0.98] active:brightness-95 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:active:translate-y-0 disabled:active:scale-100"
+              className="cursor-pointer whitespace-nowrap rounded-full bg-signal px-7 py-3 font-bold text-16 text-ground transition-[translate,scale,filter] duration-[var(--dur-tap)] ease-[var(--ease-resolve)] hover:-translate-y-px hover:brightness-110 active:translate-y-px active:scale-[0.98] active:brightness-95 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:active:translate-y-0 disabled:active:scale-100"
             >
               {isSubmitting ? 'Sending' : 'Send message'}
             </button>
 
             {status.kind === 'error' && (
-              <p className="flex items-baseline gap-1.5 font-mono text-12 font-medium text-bone">
+              <p className="flex items-baseline gap-1.5 text-14 font-medium text-bone">
                 <span aria-hidden="true">!</span>
                 <span>{status.message}</span>
               </p>

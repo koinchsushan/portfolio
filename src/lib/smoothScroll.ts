@@ -42,9 +42,7 @@ export function scrollToTarget(target: HTMLElement | null) {
   const lenis = instance
   if (lenis) {
     lenis.scrollTo(target ?? 0, {
-      // Defence in depth. The pinned case studies reserve their full scroll
-      // distance up front so the page no longer grows under a jump, but if
-      // anything above the target still changes height mid-animation, land
+      // If anything above the target still changes height mid-animation, land
       // on where the target is now rather than where it was.
       onComplete: () => {
         if (!target) return

@@ -1,8 +1,8 @@
 import { describe, it, expect, afterEach, vi } from 'vitest'
-import { renderHook, waitFor } from '@testing-library/react'
+import { act, renderHook, waitFor } from '@testing-library/react'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { useCapability } from '@/lib/useCapability'
+import { forgetWebGL, useCapability } from '@/lib/useCapability'
 
 type MediaQueryMap = Record<string, boolean>
 
@@ -57,6 +57,7 @@ function setCapableDesktopBaseline() {
 
 describe('useCapability', () => {
   afterEach(() => {
+    forgetWebGL()
     vi.restoreAllMocks()
   })
 
@@ -155,5 +156,20 @@ describe('useCapability', () => {
 
     const { result } = renderHook(() => useCapability())
     await waitFor(() => expect(result.current.tier).toBe('full'))
+  })
+
+  // Every probe costs one of the few graphics contexts a page may hold. Asking
+  // on each resize, once per scene, made the browser close the real scenes.
+  it('asks for WebGL once, however many scenes and resizes there are, and hands it back', () => {
+    setCapableDesktopBaseline()
+    const loseContext = vi.fn()
+    const getContext = vi
+      .spyOn(HTMLCanvasElement.prototype, 'getContext')
+      .mockReturnValue({ getExtension: () => ({ loseContext }) } as never)
+    const scenes = Array.from({ length: 11 }, () => renderHook(() => useCapability()))
+    for (let i = 0; i < 5; i += 1) act(() => void window.dispatchEvent(new Event('resize')))
+    expect(getContext).toHaveBeenCalledTimes(1)
+    expect(loseContext).toHaveBeenCalledTimes(1)
+    for (const { result } of scenes) expect(result.current).toEqual({ tier: 'full', ready: true })
   })
 })

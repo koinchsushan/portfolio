@@ -7,9 +7,6 @@
 /** A single verified figure with its label, e.g. { value: '450,000+', label: 'union members' }. */
 export type Metric = { value: string; label: string }
 
-/** The three generative diagrams used across the home page and case study routes. */
-export type DiagramId = 'converge' | 'split' | 'extract'
-
 /** An outbound link attached to a piece of content. */
 export type Link = { label: string; href: string }
 
@@ -27,6 +24,8 @@ export interface Identity {
   linkedin: string
   github: string
   availability: string
+  /** The hero's plain statement of role, place and scope. */
+  intro: string
 }
 
 export interface CaseStudy {
@@ -45,7 +44,20 @@ export interface CaseStudy {
   decision: string[]
   outcomes: Metric[]
   links: Link[]
-  diagram: DiagramId
+  /** Other shipped work, one line each, listed after the main story. */
+  also: string[]
+  /** How the study appears as a room on the home page. */
+  room: Room
+}
+
+/** The project colours, mapped to `.room-*` classes in globals.css. */
+export type RoomTone = 'matcha' | 'teal' | 'night' | 'blue' | 'yellow' | 'green'
+
+export interface Room {
+  tone: RoomTone
+  /** One sentence. The scene explains the rest. */
+  sentence: string
+  figure: Metric
 }
 
 export interface ResearchItem {
@@ -59,7 +71,6 @@ export interface ResearchItem {
   year?: string
   stack?: string[]
   licence?: string
-  forks?: number
   liveDemo?: boolean
   /** True when this field's copy goes beyond what spec §2 states verbatim
    * and needs the owner's confirmation before publishing. */

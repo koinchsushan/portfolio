@@ -8,8 +8,8 @@ import { scrollToTarget } from '@/lib/smoothScroll'
  * hero CTAs, the Home link and the logo. Renders nothing.
  *
  * Without it, those clicks fell through to Next's router, which does nothing
- * for the URL you are already on. Clicking Trajectory while the address bar
- * already read `/#trajectory` left the page where it was, and Home or the
+ * for the URL you are already on. Clicking Journey while the address bar
+ * already read `/#journey` left the page where it was, and Home or the
  * logo never returned to the top from mid-page. Here the click always
  * scrolls, whatever the current hash is.
  *
@@ -56,6 +56,14 @@ export function InPageNavigation() {
 
       event.preventDefault()
       scrollToTarget(target)
+      // Stopping the browser's own jump also stops it moving keyboard focus, so
+      // do that here: the next Tab should continue from where the page now is.
+      // After this event, because the phone menu may still be closing.
+      const landing = target ?? document.getElementById('main')
+      window.setTimeout(() => {
+        landing?.setAttribute('tabindex', '-1')
+        landing?.focus({ preventScroll: true })
+      })
       // Keep the address bar honest about where the reader went, without a
       // router navigation. Next 16 integrates native history calls.
       window.history.replaceState(null, '', id ? `/#${id}` : '/')

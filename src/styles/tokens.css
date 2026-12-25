@@ -1,29 +1,46 @@
 /**
- * Design tokens, dark instrumentation language: a plot ground and a
- * graticule, not "developer dark mode". See task-B-brief.md.
- *
- * One accent. --signal is the only saturated colour on the page and reads
- * at most once per viewport as a flat accent (the diagram ramp is exempt,
- * there the ramp IS the content). Every ramp on the site is tonal: unresolved
- * geometry reads as dim, desaturated --label, resolved geometry reads as
- * --signal. Signal emerging from noise in one hue, not two , see
- * task-L-brief.md.
+ * Design tokens for the working miniatures look: a bright photo studio, taken
+ * from the owner's portrait, with each project in its company's own colours. See
+ * docs/superpowers/specs/2026-12-24-working-miniatures-design.md.
  */
 
 :root {
-  /* Palette, exact spec values. A warm near-black ground (hue ~32, the same
-     warm family as --signal) rather than a cold blue-black, so the six
-     tokens read as one authored, tonal scale with a single accent breaking
-     out of it, not "dark mode plus a swatch of teal". */
-  --ground: #100e0c;
-  --panel: #1e1a15;
-  --grid: #3a332c;
-  --label: #a79f96;
-  --bone: #edeae9;
-  --signal: #e3b23c;
+  --studio: #e3e6eb;
+  --ink: #15171c;
+  --paper: #f4f6f9;
+  --coral: #ff6b5e;
+  --rail-yellow: #ffc62b;
+  --airmail-blue: #2450e6;
+  --table-green: #0f6b4b;
+  /* A seventh block colour for the skills pile: ink let down with studio. */
+  --slate: #565e6e;
 
-  /* One corner-radius system: sharp, small and consistent. */
-  --radius: 2px;
+  /* The companies' own colours, read from their public sites on 2026-12-24:
+     foundermatcha.com, vivekahealth.com and javra.com. */
+  --matcha: #79ab48;
+  --olive: #5b7148;
+  --teal: #4fc4ce;
+  --navy: #293b48;
+  --night: #121c0c;
+  --lime: #96ea63;
+  /* vivekahealth.com gives each product area a colour. So does the train. */
+  --area-claims: #d63556;
+  --area-eligibility: #febf0e;
+  --area-payments: #d0dd26;
+  --area-remittance: #5fbb55;
+  --area-mobile: #4aa6dc;
+
+  /* Roles. Sections use these; a `.room-*` class repoints them, so anything
+     placed inside a room picks up readable colours without knowing where it is. */
+  --ground: var(--studio);
+  --panel: var(--paper);
+  --bone: var(--ink);
+  --label: color-mix(in srgb, var(--ink) 74%, var(--studio));
+  --grid: color-mix(in srgb, var(--ink) 18%, var(--studio));
+  --signal: var(--airmail-blue);
+
+  /* Controls and small parts. Rooms and trays set their own larger curves. */
+  --radius: 10px;
 
   /* Fluid type scale, clamp(min, preferred, max) tuned so the largest
      steps still fit inside a min-h-[100svh] hero without forcing scroll. */
@@ -35,28 +52,12 @@
   --fs-28: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
   --fs-40: clamp(1.75rem, 1.45rem + 1.5vw, 2.5rem);
   --fs-64: clamp(2.25rem, 1.65rem + 3vw, 4rem);
-  --fs-104: clamp(2.75rem, 1.5rem + 6.25vw, 6.5rem);
-  --fs-160: clamp(3rem, 0.8rem + 11vw, 10rem);
 
-  /* Motion tokens. One easing and three durations for the whole site, so a
-     hover, a press and a reveal read as the same hand rather than as three
-     unrelated effects. The curve is the one the text reveal already used
-     (fast departure, long settle): things arrive the way a needle settles,
-     never with a linear slide.
-
-     tap    , acknowledgement of a press. Shorter than a hover, because it
-              answers something the reader just did.
-     hover  , a datum line drawing under whatever the pointer is on.
-     resolve, a figure or a scale arriving as it scrolls into view. Matches
-              the text reveal's own 700ms exactly. */
+  /* Motion. Things arrive quickly and settle slowly. `tap` answers a press,
+     `hover` answers a pointer. */
   --ease-resolve: cubic-bezier(0.16, 1, 0.3, 1);
-  /* The one exception, and it earns its place: --ease-resolve puts three
-     quarters of the distance into the first fifth of the time, which is
-     right for something settling into place and wrong for a line being
-     drawn, where the travel IS the point. This one leads in and eases out,
-     so a wipe reads as a stroke rather than a flash. */
+  /* For a line being drawn, where the travel is the point. */
   --ease-draw: cubic-bezier(0.33, 0, 0.2, 1);
   --dur-tap: 120ms;
   --dur-hover: 220ms;
-  --dur-resolve: 700ms;
 }

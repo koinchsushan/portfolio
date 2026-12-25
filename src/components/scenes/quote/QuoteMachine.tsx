@@ -1,0 +1,79 @@
+'use client'
+
+import dynamic from 'next/dynamic'
+import { useEffect, useReducer } from 'react'
+import { sampleEmails } from '@/content/sampleEmails'
+import { useCapability, type CapabilityTier } from '@/lib/useCapability'
+import { initialQuoteState, isBusy, PHASE_MS, quoteReducer } from '@/lib/scenes/quoteMachine'
+import { SceneButton } from '../SceneButton'
+import { SceneStage } from '../SceneStage'
+import { SceneStatus } from '../SceneStatus'
+import { useDemo } from '../useDemo'
+
+const QuoteScene = dynamic(() => import('./QuoteScene').then((m) => m.QuoteScene), { ssr: false })
+
+/** What a visitor can do here depends on the device. */
+const HINT: Record<CapabilityTier, string> = {
+  full: 'Throw an email into the machine, or press a button.',
+  lite: 'Tap an email, or press a button.',
+  static: 'Press a button to turn an email into a quote.',
+}
+
+/**
+ * The Proponent scene and its ordinary controls. The buttons and the result
+ * line work on their own; the 3D machine is the same state, acted out.
+ */
+export function QuoteMachine() {
+  const { tier } = useCapability()
+  const [state, dispatch] = useReducer(quoteReducer, initialQuoteState)
+  const { phase } = state
+
+  const [stageRef, markUsed, touched] = useDemo(tier, () => dispatch({ type: 'feed', email: 0 }))
+  const feed = (email: number) => {
+    markUsed()
+    dispatch({ type: 'feed', email })
+  }
+
+  // Timers, not frames, move the phases on, so a visitor who scrolls away
+  // mid-quote comes back to a finished one.
+  useEffect(() => {
+    if (!isBusy(phase)) return
+    if (tier === 'static') {
+      dispatch({ type: 'finish' })
+      return
+    }
+    const timer = window.setTimeout(() => dispatch({ type: 'advance' }), PHASE_MS[phase])
+    return () => window.clearTimeout(timer)
+  }, [phase, tier])
+
+  const busy = isBusy(phase)
+  const email = state.email === null ? null : sampleEmails[state.email]
+
+  return (
+    <div>
+      {/* The scene has headroom above its props, so on wide screens it can
+          rise beside the end of the room title. */}
+      <div ref={stageRef} className="lg:-mt-16">
+        <SceneStage
+          poster={{ src: '/scenes/quote.webp', width: 1600, height: 900 }}
+          className="relative aspect-[4/5] w-full sm:aspect-[16/9]"
+        >
+          {(context) => <QuoteScene {...context} state={state} onFeed={feed} />}
+        </SceneStage>
+      </div>
+
+      <div role="group" aria-label="Turn an email into a quote" className="mt-2 flex flex-wrap gap-3">
+        {sampleEmails.map((item, i) => (
+          <SceneButton key={item.subject} label={`Feed in "${item.subject}"`} waiting={busy} onClick={() => feed(i)} />
+        ))}
+      </div>
+      <SceneStatus testId="quote-result" used={touched}>
+        {phase === 'done' && email
+          ? `Quote ready: part ${email.fields.part}, quantity ${email.fields.quantity}, needed by ${email.fields.needed}.`
+          : busy
+            ? 'Reading the email.'
+            : `${HINT[tier]} The emails are made up.`}
+      </SceneStatus>
+    </div>
+  )
+}

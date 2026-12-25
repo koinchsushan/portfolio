@@ -2,7 +2,7 @@
 
 import { startTransition, useEffect, useRef } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
-import { caseStudies } from '@/content'
+import { caseStudies, type RoomTone } from '@/content'
 
 /** Never let a transition hang the page if navigation is unusually slow. */
 const VIEW_TRANSITION_TIMEOUT_MS = 1200
@@ -20,20 +20,29 @@ function isNavigablePagePath(pathname: string): boolean {
   return match ? caseStudies.some((cs) => cs.slug === match[1]) : false
 }
 
+/** The colour a route opens in, as a CSS variable from tokens.css. */
+const TONE_VARIABLE: Record<RoomTone, string> = {
+  matcha: '--matcha',
+  teal: '--teal',
+  night: '--night',
+  yellow: '--rail-yellow',
+  blue: '--airmail-blue',
+  green: '--table-green',
+}
+
+function arrivalColour(pathname: string): string {
+  if (pathname === '/research') return TONE_VARIABLE.blue
+  const study = caseStudies.find((cs) => pathname === `/work/${cs.slug}`)
+  return study ? TONE_VARIABLE[study.room.tone] : '--studio'
+}
+
 /**
- * SIGNATURE 3's connective tissue: a wipe between routes built on the
- * browser's View Transitions API, textured with the same noise language as
- * the hero field (`components/three/HeroField.tsx`) via the CSS in
- * `globals.css`, applied here instead of re-running GLSL on every
- * navigation so a route change stays cheap regardless of capability tier.
+ * The colour of the room you are entering fills the screen, then the page
+ * rises over it. Built on the browser's View Transitions API; the movement
+ * itself is CSS, in `globals.css`.
  *
- * Feature-detected and reduced-motion-gated at the top of the one effect
- * that attaches anything: where `document.startViewTransition` is missing,
- * or the OS asks for reduced motion, this component attaches no listeners
- * at all and every `<Link>` on the site keeps navigating exactly as
- * Next.js already does, instantly and plainly. That is also what every
- * excluded click (external, new tab, download, modified, same page) falls
- * through to.
+ * Where the API is missing, or the visitor prefers reduced motion, this
+ * attaches nothing and links behave exactly as Next.js already makes them.
  */
 export function RouteTransition() {
   const router = useRouter()
@@ -84,6 +93,7 @@ export function RouteTransition() {
       if (!isNavigablePagePath(url.pathname)) return
 
       event.preventDefault()
+      document.documentElement.style.setProperty('--arriving', `var(${arrivalColour(url.pathname)})`)
 
       document.startViewTransition(
         () =>
