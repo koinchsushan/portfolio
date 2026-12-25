@@ -21,10 +21,19 @@ const HERO_ROWS: PieceKind[][] = [
   ['quote', 'block', 'quote', 'envelope', 'block', 'quote', 'spade'],
 ]
 
-/** All of them beside the headline. Below it, where the page keeps a fixed
- *  space, only as many as fit without running up into the text. */
-export function heroRows(beside: boolean): PieceKind[][] {
-  return beside ? HERO_ROWS : HERO_ROWS.slice(0, 4)
+const FEWER_HERO_ROWS = HERO_ROWS.slice(0, 4)
+
+/** Whether the pieces sit beside the headline, or below it on narrow screens. */
+export const isBesideHeadline = (width: number) => width >= 1024
+
+/**
+ * All the rows beside the headline. Below it, where the page keeps a fixed
+ * space, only as many as fit without running up into the text. Lighter devices
+ * get those few everywhere. Always one of the same two lists, so a scene can
+ * tell that nothing has changed when a tablet is turned.
+ */
+export function heroRows(width: number, lite: boolean): PieceKind[][] {
+  return isBesideHeadline(width) && !lite ? HERO_ROWS : FEWER_HERO_ROWS
 }
 
 export interface Slot {

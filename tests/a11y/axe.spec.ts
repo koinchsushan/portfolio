@@ -273,7 +273,7 @@ test.describe('layout holds at every width', () => {
 })
 
 test.describe('hero on small screens', () => {
-  for (const hasTouch of [false, true]) for (const [width, height] of [[320, 568], [375, 667], [390, 844]]) {
+  for (const hasTouch of [false, true]) for (const [width, height] of [[320, 568], [360, 640], [375, 667]]) {
     test(`buttons share a line and the pieces have room at ${width}px, ${hasTouch ? 'touch' : 'mouse'}`, async ({ browser }) => {
       const context = await browser.newContext({ viewport: { width, height }, hasTouch, isMobile: hasTouch })
       const page = await context.newPage()

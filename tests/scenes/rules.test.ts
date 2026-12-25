@@ -44,7 +44,7 @@ describe('throwing', () => {
 })
 
 describe('knolled layout', () => {
-  it.each([{ rows: heroRows(true) }, { rows: heroRows(false) }])('never overlaps two pieces', ({ rows }) => {
+  it.each([{ rows: heroRows(1440, false) }, { rows: heroRows(800, false) }])('never overlaps two pieces', ({ rows }) => {
     const slots = knollLayout(rows, 8.6)
     slots.forEach((a, i) =>
       slots.slice(i + 1).forEach((b) => {

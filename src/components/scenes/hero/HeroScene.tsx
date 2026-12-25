@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useThree } from '@react-three/fiber'
 import { Color, Euler, Group, InstancedMesh, Matrix4, Plane, Quaternion, Raycaster, Vector2, Vector3 } from 'three'
-import { heroRows, knollLayout, type PieceKind } from '@/lib/scenes/knoll'
+import { heroRows, isBesideHeadline, knollLayout, type PieceKind } from '@/lib/scenes/knoll'
 import { readScenePalette } from '@/lib/scenes/palette'
 import { buildPiece } from '../parts'
 import { ShadowWall, StudioCanvas, useActiveFrame } from '../StudioCanvas'
@@ -74,11 +74,11 @@ function Pieces({ lite, scatterSignal }: { lite: boolean; scatterSignal: number 
   const group = useRef<Group>(null)
   const meshes = useRef<Partial<Record<PieceKind, InstancedMesh | null>>>({})
   const { invalidate, gl, camera, size, viewport } = useThree()
-  // Beside the headline on wide screens, below it on narrow ones.
-  const wide = size.width >= 1024
+  const wide = isBesideHeadline(size.width)
+  const rows = heroRows(size.width, lite)
 
   const palette = useMemo(() => readScenePalette(), [])
-  const bodies = useMemo(() => createBodies(heroRows(wide && !lite)), [wide, lite])
+  const bodies = useMemo(() => createBodies(rows), [rows])
   const kinds = useMemo(() => {
     const found = [...new Set(bodies.map((b) => b.kind))]
     return found.map((kind) => ({

@@ -37,8 +37,17 @@ describe('hero rows', () => {
     return Math.max(...slots.map((s) => s.y + FOOTPRINT[s.kind][1] / 2)) - Math.min(...slots.map((s) => s.y - FOOTPRINT[s.kind][1] / 2))
   }
   it('lays out only what fits under the text when the pieces sit below it', () => {
-    expect(heroRows(false)).toHaveLength(4)
-    expect(height(heroRows(false))).toBeLessThan(5.5)
-    expect(heroRows(true)).toHaveLength(6)
+    for (const width of [320, 768, 800, 1023]) {
+      expect(heroRows(width, false)).toHaveLength(4)
+      expect(height(heroRows(width, false))).toBeLessThan(5.5)
+    }
+    for (const width of [1024, 1440]) expect(heroRows(width, false)).toHaveLength(6)
+  })
+  // The scene starts again from its opening scatter whenever it is handed a
+  // different list, so the same rows have to be the very same list.
+  it('hands back the same list when a tablet is turned', () => {
+    expect(heroRows(1180, true)).toHaveLength(4)
+    expect(heroRows(820, true)).toBe(heroRows(1180, true))
+    expect(heroRows(700, true)).toBe(heroRows(800, false))
   })
 })
