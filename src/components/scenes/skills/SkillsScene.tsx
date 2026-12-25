@@ -1,6 +1,6 @@
 'use client'
 
-import { Suspense, useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { useThree, type ThreeEvent } from '@react-three/fiber'
 import { CuboidCollider, Physics, RigidBody, type RapierRigidBody } from '@react-three/rapier'
 import { Color, Plane, Vector3 } from 'three'
@@ -10,7 +10,7 @@ import { skillBlocks } from '@/content/skillBlocks'
 import { GROUP_COLOURS } from '@/lib/scenes/skillColours'
 import { draw, fontFamily } from '../drawing'
 import type { SceneContext } from '../SceneStage'
-import { ShadowWall, StudioCanvas, useActiveFrame } from '../StudioCanvas'
+import { ShadowWall, StudioCanvas, useActiveFrame, useStarted } from '../StudioCanvas'
 import { icons } from './icons'
 
 const SIZE = 1.34
@@ -230,6 +230,16 @@ function Pile({
 
 const GLOW = new Color('white')
 
+/** Nothing falls until the scene can be seen. */
+function Gravity({ paused, children }: { paused: boolean; children: ReactNode }) {
+  const started = useStarted()
+  return (
+    <Physics gravity={[0, -24, 0]} paused={paused || !started}>
+      {children}
+    </Physics>
+  )
+}
+
 export function SkillsScene({
   shown,
   selected,
@@ -240,11 +250,9 @@ export function SkillsScene({
   return (
     <StudioCanvas {...context} distance={24} shadowSpan={10} wall={false}>
       <ShadowWall opacity={0.2} />
-      <Suspense fallback={null}>
-        <Physics gravity={[0, -24, 0]} paused={context.paused}>
+        <Gravity paused={context.paused}>
           <Pile shown={shown} selected={selected} nudge={nudge} onSelect={onSelect} />
-        </Physics>
-      </Suspense>
+        </Gravity>
     </StudioCanvas>
   )
 }
