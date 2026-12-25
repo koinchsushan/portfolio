@@ -23,6 +23,7 @@ export function Hero() {
       <SceneStage
         poster={{ src: '/scenes/hero.webp', width: 1440, height: 1280 }}
         className="absolute inset-0 -z-10"
+        settleMs={2200}
         posterClassName="inset-x-[7vw] bottom-[6.5rem] h-[54vw] w-[86vw] lg:inset-x-auto lg:bottom-auto lg:right-[4%] lg:top-[12%] lg:h-[80%] lg:w-[44%]"
       >
         {(context) => <HeroScene {...context} scatterSignal={scatterSignal} />}

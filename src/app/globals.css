@@ -636,6 +636,20 @@ section:focus {
     --w: 58;
   }
 }
+/* Stretching real letters means laying them out again on every frame, on the
+   same thread that is getting the 3D ready. Phones squeeze the finished line
+   instead, which their graphics chip does alone and cannot drop frames of. */
+@media (prefers-reduced-motion: no-preference) and (pointer: coarse) {
+  .hero-line {
+    transform-origin: left;
+    animation-name: line-squeeze;
+  }
+}
+@keyframes line-squeeze {
+  from {
+    transform: scaleX(0.7);
+  }
+}
 
 /* ROOM HEADINGS open up as they enter. Sized from their own letter count, so
    the longest name fits at full width; phones stop at a narrower setting,
@@ -669,6 +683,14 @@ section:focus {
     }
   }
 }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (pointer: coarse) {
+    .room-title {
+      transform-origin: left;
+      animation-name: line-squeeze;
+    }
+  }
+}
 @keyframes room-title {
   from {
     font-variation-settings: 'wdth' 50;
@@ -685,6 +707,17 @@ section:focus {
     var(--paper);
   transform: skewX(-32deg) rotate(-14deg);
   filter: blur(14px);
+}
+
+/* A scene is drawn unseen until it is ready to move, then faded in. */
+.scene-curtain {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.scene-curtain[data-open='true'] {
+  opacity: 1;
+  transition: opacity 260ms ease-out;
 }
 
 /* SCENES. The still picture shows at once under reduced motion, and without
