@@ -12,7 +12,7 @@ export const FOOTPRINT: Record<PieceKind, [number, number]> = {
   quote: [0.95, 1.25],
 }
 
-export const HERO_ROWS: PieceKind[][] = [
+const HERO_ROWS: PieceKind[][] = [
   ['car', 'car', 'car', 'block', 'block'],
   ['envelope', 'heart', 'envelope', 'spade', 'envelope', 'quote'],
   ['bubble', 'spade', 'heart', 'bubble', 'spade', 'heart', 'bubble'],
@@ -20,6 +20,12 @@ export const HERO_ROWS: PieceKind[][] = [
   ['heart', 'bubble', 'spade', 'car', 'heart', 'bubble'],
   ['quote', 'block', 'quote', 'envelope', 'block', 'quote', 'spade'],
 ]
+
+/** All of them beside the headline. Below it, where the page keeps a fixed
+ *  space, only as many as fit without running up into the text. */
+export function heroRows(beside: boolean): PieceKind[][] {
+  return beside ? HERO_ROWS : HERO_ROWS.slice(0, 4)
+}
 
 export interface Slot {
   kind: PieceKind

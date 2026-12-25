@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { initialQuoteState, isThrownIn, quoteReducer, type QuoteState } from '@/lib/scenes/quoteMachine'
-import { FOOTPRINT, HERO_ROWS, knollLayout } from '@/lib/scenes/knoll'
+import { FOOTPRINT, heroRows, knollLayout } from '@/lib/scenes/knoll'
 import { sampleEmails } from '@/content/sampleEmails'
 
 describe('quote machine', () => {
@@ -44,7 +44,7 @@ describe('throwing', () => {
 })
 
 describe('knolled layout', () => {
-  it.each([{ rows: HERO_ROWS }, { rows: HERO_ROWS.slice(0, 4) }])('never overlaps two pieces', ({ rows }) => {
+  it.each([{ rows: heroRows(true) }, { rows: heroRows(false) }])('never overlaps two pieces', ({ rows }) => {
     const slots = knollLayout(rows, 8.6)
     slots.forEach((a, i) =>
       slots.slice(i + 1).forEach((b) => {
