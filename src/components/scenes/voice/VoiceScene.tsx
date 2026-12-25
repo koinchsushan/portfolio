@@ -15,6 +15,7 @@ import {
 import { gateMessages, onboardingLines } from '@/content/roomScripts'
 import type { GateState } from '@/lib/scenes/gate'
 import { readScenePalette } from '@/lib/scenes/palette'
+import { raycastAsBall } from '@/lib/scenes/raycastAsBall'
 import { approach, fontFamily, labelTexture } from '../drawing'
 import { box, bubbleShape, disc, merge, part, slab } from '../parts'
 import type { SceneContext } from '../SceneStage'
@@ -263,7 +264,7 @@ function Stage({
   return (
     <group scale={fit}>
       <group position={[place.orb[0], place.orb[1], 0]} scale={place.orb[2]} onClick={onTalk} {...pointer}>
-        <mesh ref={orb} geometry={art.orb} material={orbMaterial} position={[0, 0.02, 1.05]} castShadow />
+        <mesh ref={orb} geometry={art.orb} material={orbMaterial} raycast={raycastAsBall} position={[0, 0.02, 1.05]} castShadow />
         {[0, 1, 2].map((i) => (
           <mesh
             key={i}

@@ -271,3 +271,22 @@ test.describe('layout holds at every width', () => {
     })
   }
 })
+
+test.describe('hero on small screens', () => {
+  for (const hasTouch of [false, true]) for (const [width, height] of [[320, 568], [360, 640], [375, 667]]) {
+    test(`buttons share a line and the pieces have room at ${width}px, ${hasTouch ? 'touch' : 'mouse'}`, async ({ browser }) => {
+      const context = await browser.newContext({ viewport: { width, height }, hasTouch, isMobile: hasTouch })
+      const page = await context.newPage()
+      await page.goto('/')
+      await page.evaluate(() => document.fonts.ready)
+      const see = (await page.locator('#hero').getByRole('link', { name: 'See the work' }).boundingBox())!
+      const scatter = (await page.locator('#hero').getByRole('button', { name: 'Scatter pieces' }).boundingBox())!
+      expect(scatter.y).toBeCloseTo(see.y, 0)
+      // Four rows of pieces stand about 0.56 of the screen's width tall, and
+      // start 32px above the buttons.
+      const intro = (await page.locator('#hero p').boundingBox())!
+      expect(see.y - (intro.y + intro.height)).toBeGreaterThan(width * 0.56 + 32)
+      await context.close()
+    })
+  }
+})

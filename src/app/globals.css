@@ -578,8 +578,9 @@ section:focus {
   }
 }
 /* Touch screens have nothing to hover, so labels there keep their compact
-   size and buttons fit side by side. */
-@media (hover: hover) and (pointer: fine) {
+   size and buttons fit side by side. A window as narrow as a phone has no room
+   to stretch into either. */
+@media (hover: hover) and (pointer: fine) and (min-width: 480px) {
   .stretch-link::before,
   .stretch-link:hover > span:first-child,
   .stretch-link:focus-visible > span:first-child {

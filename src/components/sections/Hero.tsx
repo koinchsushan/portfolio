@@ -37,7 +37,7 @@ export function Hero() {
             <HeroActions onScatter={() => setScatterSignal((n) => n + 1)} />
           </div>
         </div>
-        <div className="mt-auto flex flex-wrap gap-2 pt-[60vw] lg:hidden">
+        <div className="mt-auto flex flex-wrap gap-2 pt-[calc(60vw+1.25rem)] lg:hidden">
           <HeroActions onScatter={() => setScatterSignal((n) => n + 1)} />
         </div>
       </div>

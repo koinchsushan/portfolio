@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useThree } from '@react-three/fiber'
 import { Color, Euler, Group, InstancedMesh, Matrix4, Plane, Quaternion, Raycaster, Vector2, Vector3 } from 'three'
-import { HERO_ROWS, knollLayout, type PieceKind } from '@/lib/scenes/knoll'
+import { heroRows, isBesideHeadline, knollLayout, type PieceKind } from '@/lib/scenes/knoll'
 import { readScenePalette } from '@/lib/scenes/palette'
 import { buildPiece } from '../parts'
 import { ShadowWall, StudioCanvas, useActiveFrame } from '../StudioCanvas'
@@ -74,9 +74,11 @@ function Pieces({ lite, scatterSignal }: { lite: boolean; scatterSignal: number 
   const group = useRef<Group>(null)
   const meshes = useRef<Partial<Record<PieceKind, InstancedMesh | null>>>({})
   const { invalidate, gl, camera, size, viewport } = useThree()
+  const wide = isBesideHeadline(size.width)
+  const rows = heroRows(size.width, lite)
 
   const palette = useMemo(() => readScenePalette(), [])
-  const bodies = useMemo(() => createBodies(lite ? HERO_ROWS.slice(0, 4) : HERO_ROWS), [lite])
+  const bodies = useMemo(() => createBodies(rows), [rows])
   const kinds = useMemo(() => {
     const found = [...new Set(bodies.map((b) => b.kind))]
     return found.map((kind) => ({
@@ -101,8 +103,6 @@ function Pieces({ lite, scatterSignal }: { lite: boolean; scatterSignal: number 
     tilt: new Vector2(),
   })
 
-  const wide = size.width >= 1024
-  // Beside the headline on wide screens, below it on narrow ones.
   const scale = wide
     ? Math.min((viewport.width * 0.43) / LAYOUT_WIDTH, (viewport.height * 0.7) / 8)
     : (viewport.width * 0.86) / LAYOUT_WIDTH
