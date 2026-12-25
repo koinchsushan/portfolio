@@ -14,9 +14,14 @@ const FORBIDDEN_TOKEN_HASHES = new Set([
   // own maker's public website), not a secret, so it is not a leak risk.
   // The rule governing it ("never claim it as the site owner's work") is an
   // accuracy rule, enforced by content review, not by this leak-scanning guard.
-  'removed-0-000000000000000000000000000000000000000000000000000000', // personal phone, national format
-  'removed-1-000000000000000000000000000000000000000000000000000000', // personal phone, E.164
 ])
+
+/**
+ * Any UK mobile number, however it is spaced. The owner's own number is not
+ * recorded here, not even as a hash: there are so few possible phone numbers
+ * that hashing them all to find a match takes minutes.
+ */
+const UK_MOBILE = /(?<![\d.])(?:(?:\+|00)?44[\s().-]{0,3}(?:0[\s().-]{0,2})?|0)7(?:[\s().-]{0,2}\d){9}(?!\d)/
 
 const sha = (s: string) => createHash('sha256').update(s).digest('hex')
 
@@ -68,6 +73,7 @@ describe('confidentiality guard', () => {
           violations.push(`${file}: forbidden token (hash ${sha(token).slice(0, 8)})`)
         }
       }
+      if (UK_MOBILE.test(text)) violations.push(`${file}: a phone number`)
     }
     expect(violations).toEqual([])
   })
@@ -81,11 +87,21 @@ describe('confidentiality guard', () => {
     for (const file of files) {
       const text = pdfText(await readFile(file))
       expect(text).toContain('SUSHAN SUNUWAR')
-      const digits = text.match(/\+?\d[\d\s().-]{7,}\d/g) ?? []
-      const candidates = [...tokenize(text), ...digits.map((d) => d.replace(/[^\d+]/g, ''))]
-      expect(candidates.filter((t) => FORBIDDEN_TOKEN_HASHES.has(sha(t)))).toEqual([])
+      expect(tokenize(text).filter((t) => FORBIDDEN_TOKEN_HASHES.has(sha(t)))).toEqual([])
+      // A yes or no, so a failure never prints the number into a build log.
+      expect(UK_MOBILE.test(text)).toBe(false)
       expect(text).not.toMatch(/\+44\s?\d/)
     }
+  })
+
+  it('recognises a mobile number however it is written', () => {
+    // Pieced together from Ofcom's range for drama, so this file passes its own rule.
+    const rest = '7700' + '900123'
+    for (const start of ['0', '+44', '+44 ', '0044 ', '+44 (0)']) {
+      expect(UK_MOBILE.test(`Call ${start}${rest} today`)).toBe(true)
+    }
+    expect(UK_MOBILE.test('+44 7700 ' + '900 123')).toBe(true)
+    expect(UK_MOBILE.test('3,600+ users, 5,260 placements, 2026-12-24')).toBe(false)
   })
 
   it('tokenizes and matches, proven with a sentinel', () => {

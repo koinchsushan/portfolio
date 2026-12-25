@@ -102,8 +102,6 @@ import { globby } from 'globby'
 const FORBIDDEN_TOKEN_HASHES = new Set([
   '869c1c6bf93ae05021205c3e8fbe60bcd289bee7e14b3f9125d2f1591f6597b6', // internal quotation product name
   '24ad408bb1c34e98cd6f8f5f62e81eb40cdd567c6e872a127bf44087da8cc943', // unrelated employer product
-  'removed-0-000000000000000000000000000000000000000000000000000000', // personal phone, national format
-  'removed-1-000000000000000000000000000000000000000000000000000000', // personal phone, E.164
 ])
 
 const sha = (s: string) => createHash('sha256').update(s).digest('hex')
